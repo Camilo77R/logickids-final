@@ -1,0 +1,89 @@
+/**
+ * KidsContext.jsx
+ * ==================================================
+ * Contexto de Sesión Simplificada para Niños.
+ * Permite mantener al niño "logueado" con su código access_code,
+ * separado del login del Tutor (que usa JWT).
+ * 
+ * Código Limpio y comentado para programadores junior.
+ */
+
+import { createContext, useContext, useState, useEffect } from 'react';
+import api from '../api/axios';
+
+// 1. Iniciamos el contexto vacío
+const KidsContext = createContext(null);
+
+export const KidsProvider = ({ children }) => {
+  // 2. Estado para el niño actual, intentando recuperarlo de localStorage por defecto.
+  const [childData, setChildData] = useState(() => {
+    try {
+      const stored = localStorage.getItem('lk_child');
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  // 3. Efecto para validar el código en el backend de nuevo cuando la app arranca
+  useEffect(() => {
+    const refreshData = async () => {
+      const code = localStorage.getItem('lk_access_code');
+      if (!code) {
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        // Pedimos al backend validar el código de nuevo
+        const res = await api.post('/children/login', { access_code: code });
+        const { child } = res.data.data;
+        
+        setChildData(child);
+        localStorage.setItem('lk_child', JSON.stringify(child));
+      } catch (err) {
+        // Si el código ya no es válido, borramos sesiones fantasmas
+        localStorage.removeItem('lk_access_code');
+        localStorage.removeItem('lk_child');
+        setChildData(null);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    refreshData();
+  }, []);
+
+  // 4. Función para iniciar sesión (guardar código y datos)
+  const loginChild = (child) => {
+    setChildData(child);
+    localStorage.setItem('lk_access_code', child.access_code);
+    localStorage.setItem('lk_child', JSON.stringify(child));
+  };
+
+  // 5. Función para cerrar sesión (salir de la vista de niños)
+  const logoutChild = () => {
+    setChildData(null);
+    localStorage.removeItem('lk_access_code');
+    localStorage.removeItem('lk_child');
+  };
+
+  // Valores expuestos a los componentes
+  const value = {
+    child: childData,
+    isAuthenticated: !!childData,
+    isLoading,
+    loginChild,
+    logoutChild,
+  };
+
+  return <KidsContext.Provider value={value}>{children}</KidsContext.Provider>;
+};
+
+// 6. Hook personalizado para facilitar su uso (Ej: const { child } = useKids(); )
+export const useKids = () => {
+  const context = useContext(KidsContext);
+  if (!context) throw new Error('useKids debe usarse dentro de un <KidsProvider>');
+  return context;
+};

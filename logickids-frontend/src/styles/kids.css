@@ -1,0 +1,139 @@
+/**
+ * kids.css
+ * =======================================================
+ * Estilos específicos de la interfaz lúdica de niños.
+ * Todos estos estilos están envueltos dentro de la clase .kids-theme
+ * para evitar colisiones con el diseño profesional del Tutor.
+ */
+
+.kids-theme {
+  /* ================== TOKENS DE DISEÑO NIÑOS ================== */
+  --kids-bg-start: #312E81;
+  --kids-bg-end: #1E1B4B;
+  
+  --kids-accent: #8B5CF6;
+  --kids-success: #10B981;
+  --kids-alert: #F59E0B;
+
+  --kids-font: 'Nunito', 'Inter', system-ui, sans-serif;
+
+  /* ================== APLICACIÓN DE FONDOS Y TIPOGRAFÍA ====== */
+  font-family: var(--kids-font);
+  background: linear-gradient(135deg, var(--kids-bg-start), var(--kids-bg-end));
+  color: white;
+  min-height: 100vh;
+}
+
+/* ================== COMPONENTES NIÑOS ================== */
+.kids-theme .kids-panel-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.kids-theme .kids-btn-game {
+  background: var(--kids-accent);
+  color: white;
+  border: none;
+  font-family: var(--kids-font);
+  font-size: 1.5rem;
+  font-weight: 800;
+  padding: 1rem 2rem;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+  text-transform: uppercase;
+}
+.kids-theme .kids-btn-game:hover {
+  transform: scale(1.05);
+}
+.kids-theme .kids-btn-game:active {
+  transform: scale(0.95);
+}
+
+.kids-theme .kids-btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 99px;
+  font-family: var(--kids-font);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.kids-theme .kids-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Campos OTP (Login niños) */
+.kids-theme .kids-code-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+.kids-theme .kids-code-char {
+  width: 60px;
+  height: 80px;
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.kids-theme .kids-code-char:focus {
+  outline: none;
+  border-color: var(--kids-accent);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.4);
+  transform: scale(1.05);
+}
+
+/* Animaciones exclusivas niños */
+.kids-theme .anim-float {
+  animation: kids-float 4s ease-in-out infinite;
+}
+@keyframes kids-float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Avatar de Logros */
+.kids-theme .achievement-badge {
+  width: 100px;
+  height: 100px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s var(--bounce);
+}
+.kids-theme .achievement-badge.unlocked {
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%);
+  border: 2px solid rgba(255,255,255,0.4);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+.kids-theme .achievement-badge.locked {
+  background: rgba(0,0,0,0.3);
+  border: 2px solid rgba(255,255,255,0.1);
+  filter: grayscale(100%);
+}
+.kids-theme .achievement-badge.unlocked:hover {
+  transform: scale(1.1) rotate(5deg);
+}
