@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plus, Copy, Eye, EyeOff, BarChart3, Pencil,
   Trash2, X, Check, AlertTriangle, Search,
-  PlayCircle, StopCircle, RefreshCw
+  PlayCircle, StopCircle, RefreshCw, UsersRound
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
