@@ -107,6 +107,11 @@ CREATE TABLE children (
     daily_limit_minutes INTEGER NOT NULL DEFAULT 30
                         CHECK (daily_limit_minutes BETWEEN 5 AND 120),
 
+    -- NUEVOS CAMPOS PARA SUPERVISIÓN (Proyecto de Grado Focus)
+    -- is_session_active: el niño solo puede jugar si el tutor activa la sesión.
+    is_session_active   BOOLEAN NOT NULL DEFAULT FALSE,
+    session_started_at  TIMESTAMPTZ,
+
     -- CORRECCIÓN v2.1: stars_total vive aquí, no en achievements.
     -- Las estrellas son un atributo del niño, no de un logro específico.
     -- Se incrementa al finalizar cada sesión según el desempeño.
@@ -132,6 +137,10 @@ COMMENT ON COLUMN children.stars_total IS
 COMMENT ON COLUMN children.daily_limit_minutes IS
     'Límite de minutos de juego por día. Default 30. El tutor o padre puede '
     'cambiarlo entre 5 y 120 minutos. El trigger accumulate_daily_play lo controla.';
+COMMENT ON COLUMN children.is_session_active IS
+    'Control de supervisión: TRUE si el tutor ha abierto la sesión para este niño.';
+COMMENT ON COLUMN children.session_started_at IS
+    'Momento en el que el tutor abrió la sesión. Útil para auditoría y expiración.';
 
 CREATE INDEX idx_children_group_id ON children (group_id);
 

@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plus, Copy, Eye, EyeOff, BarChart3, Pencil,
   Trash2, X, Check, AlertTriangle, Search,
+  PlayCircle, StopCircle, RefreshCw
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
@@ -216,11 +217,12 @@ function ChildModal({ open, onClose, onSave, initial = null }) {
 }
 
 // Card de niño individual
-function ChildCard({ child, onEdit, onDelete }) {
+function ChildCard({ child, onEdit, onDelete, onToggleSession }) {
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
   const [code, setCode] = useState(null);
   const [loadingCode, setLoadingCode] = useState(false);
+  const [toggling, setToggling] = useState(false);
 
   const handleShowCode = async () => {
     if (!showCode && !code) {
@@ -247,15 +249,58 @@ function ChildCard({ child, onEdit, onDelete }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleToggle = async () => {
+    setToggling(true);
+    try {
+      await onToggleSession(child.id, !child.is_session_active);
+    } finally {
+      setToggling(false);
+    }
+  };
+
+  const isActive = child.is_session_active;
+
   return (
     <motion.div
       layout
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.97 }}
-      className="card"
-      style={{ padding: '1.25rem' }}
+      className={`card ${isActive ? 'card--active-session' : ''}`}
+      style={{ 
+        padding: '1.25rem',
+        border: isActive ? '1px solid var(--color-success)' : '1px solid var(--color-border)',
+        boxShadow: isActive ? '0 8px 20px rgba(16, 185, 129, 0.1)' : 'none',
+        transition: 'all 0.3s ease'
+      }}
     >
+      {/* Indicador de Estado Superior */}
+      <div style={{ 
+        display: 'flex', 
+        justifyContent: 'flex-end', 
+        marginBottom: '0.5rem',
+        height: 14 
+      }}>
+        {isActive && (
+          <motion.span 
+            initial={{ opacity: 0, x: 5 }}
+            animate={{ opacity: 1, x: 0 }}
+            style={{ 
+              fontSize: '0.65rem', 
+              fontWeight: 700, 
+              color: 'var(--color-success)', 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '4px',
+              textTransform: 'uppercase'
+            }}
+          >
+            <span className="pulse-dot" style={{ background: 'var(--color-success)' }} />
+            Sesión Abierta
+          </motion.span>
+        )}
+      </div>
+
       {/* Header de la card */}
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -291,6 +336,45 @@ function ChildCard({ child, onEdit, onDelete }) {
             title="Eliminar"
           >
             <Trash2 size={13} />
+          </button>
+        </div>
+      </div>
+
+      {/* Control de Sesión (El foco del nuevo LogicKids) */}
+      <div style={{ 
+        background: 'var(--color-surface-2)', 
+        borderRadius: 'var(--radius-lg)', 
+        padding: '0.75rem', 
+        marginBottom: '1rem',
+        border: '1px solid var(--color-border)'
+       }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 600, display: 'block', marginBottom: '2px' }}>
+              Supervisión de Clase
+            </span>
+            <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+              {isActive ? 'El niño puede jugar ahora' : 'Acceso bloqueado'}
+            </span>
+          </div>
+          <button 
+            disabled={toggling}
+            onClick={handleToggle}
+            className={`btn btn-sm ${isActive ? 'btn-danger' : 'btn-success'}`}
+            style={{ 
+              minWidth: 100, 
+              justifyContent: 'center', 
+              gap: '6px', 
+              fontSize: '0.7rem',
+              height: 32,
+              borderRadius: 'var(--radius-full)'
+            }}
+          >
+            {toggling ? <RefreshCw size={12} className="spinning" /> : isActive ? (
+              <><StopCircle size={14} /> Cerrar Aula</>
+            ) : (
+              <><PlayCircle size={14} /> Abrir Aula</>
+            )}
           </button>
         </div>
       </div>
@@ -395,6 +479,33 @@ export default function MyGroup() {
     }
   };
 
+  // NUEVO: Toggle de Sesión (Supervisión)
+  const handleToggleSession = async (childId, active) => {
+    try {
+      const res = await api.post(`/children/${childId}/session`, { active });
+      const updated = res.data.data.child;
+      setChildren((prev) => prev.map((c) => c.id === childId ? { ...c, ...updated } : c));
+      
+      // Mostrar icono seguro en vez de emojis crudos en el toast
+      toast.success(res.data.message);
+    } catch (err) {
+      toast.error('No se pudo cambiar el estado de la sesión');
+    }
+  };
+
+  // Toggle GLOBAL para todos los estudiantes
+  const handleToggleAll = async (active) => {
+    // Para simplificar el backend, disparamos todas las llamadas en paralelo.
+    try {
+      await Promise.all(children.map(c => api.post(`/children/${c.id}/session`, { active })));
+      // Actualizamos UI
+      setChildren(prev => prev.map(c => ({ ...c, is_session_active: active })));
+      toast.success(`Aulas ${active ? 'abiertas' : 'cerradas'} para todo el grupo`);
+    } catch (err) {
+      toast.error('Ocurrió un error al intentar cambiar el estado global');
+    }
+  };
+
   return (
     <div className="fade-in">
       {/* Header */}
@@ -407,14 +518,26 @@ export default function MyGroup() {
             {children.length} estudiante{children.length !== 1 ? 's' : ''} registrado{children.length !== 1 ? 's' : ''}
           </p>
         </div>
-        <button
-          id="btn-add-child"
-          onClick={() => { setEditingChild(null); setModalOpen(true); }}
-          className="btn btn-primary"
-        >
-          <Plus size={16} />
-          Agregar estudiante
-        </button>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          {children.length > 0 && (
+            <div style={{ display: 'flex', gap: '0.5rem', background: 'var(--color-surface)', padding: '4px', borderRadius: 'var(--radius-xl)', border: '1px solid var(--color-border)' }}>
+              <button onClick={() => handleToggleAll(true)} className="btn btn-sm btn-success" style={{ borderRadius: 'var(--radius-lg)' }}>
+                <PlayCircle size={15} /> Abrir a Todos
+              </button>
+              <button onClick={() => handleToggleAll(false)} className="btn btn-sm btn-danger" style={{ borderRadius: 'var(--radius-lg)' }}>
+                <StopCircle size={15} /> Cerrar a Todos
+              </button>
+            </div>
+          )}
+          <button
+            id="btn-add-child"
+            onClick={() => { setEditingChild(null); setModalOpen(true); }}
+            className="btn btn-primary"
+          >
+            <Plus size={16} />
+            Agregar estudiante
+          </button>
+        </div>
       </div>
 
       {/* Búsqueda */}
@@ -463,7 +586,9 @@ export default function MyGroup() {
             borderRadius: 'var(--radius-2xl)',
           }}
         >
-          <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>👨‍🎓</div>
+          <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'center' }}>
+            <UsersRound size={56} color="var(--color-primary)" opacity={0.6} />
+          </div>
           <h3 style={{ fontWeight: 700, marginBottom: '0.5rem' }}>Tu grupo está vacío</h3>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', fontSize: 'var(--text-sm)' }}>
             Agrega tu primer estudiante y genera su código de acceso.
@@ -481,6 +606,7 @@ export default function MyGroup() {
                 child={child}
                 onEdit={(c) => { setEditingChild(c); setModalOpen(true); }}
                 onDelete={(c) => setDeleteTarget(c)}
+                onToggleSession={handleToggleSession}
               />
             ))}
           </div>

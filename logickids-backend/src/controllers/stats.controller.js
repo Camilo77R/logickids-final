@@ -2,7 +2,7 @@
  * Stats Controller — Estadísticas individuales y grupales.
  */
 
-import { getChildStats, getGroupStats } from '../services/stats.service.js';
+import { getChildStats, getGroupStats, getDashboardAlerts } from '../services/stats.service.js';
 
 /**
  * GET /api/stats/child/:id
@@ -36,6 +36,22 @@ export const groupStats = async (req, res, next) => {
     res.json({
       success: true,
       data: stats,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * GET /api/stats/alerts
+ * Recomendaciones críticas y alertas urgentes para el Dashboard
+ */
+export const dashboardAlerts = async (req, res, next) => {
+  try {
+    const alerts = await getDashboardAlerts(req.user.id);
+    res.json({
+      success: true,
+      data: alerts,
     });
   } catch (err) {
     next(err);

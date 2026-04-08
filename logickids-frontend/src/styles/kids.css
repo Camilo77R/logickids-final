@@ -137,3 +137,30 @@
 .kids-theme .achievement-badge.unlocked:hover {
   transform: scale(1.1) rotate(5deg);
 }
+
+/* Waiting Screen Focus */
+.kids-theme.waiting-screen {
+  background: radial-gradient(circle at center, #312E81 0%, #1E1B4B 100%);
+}
+
+.kids-theme .status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.kids-theme .spinning {
+  animation: kids-spin 2s linear infinite;
+}
+
+@keyframes kids-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

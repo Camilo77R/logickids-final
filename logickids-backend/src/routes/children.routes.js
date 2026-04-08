@@ -16,6 +16,7 @@ import {
   removeChild,
   revealChildCode,
   childLogin,
+  updateSessionStatus,
 } from '../controllers/children.controller.js';
 import { requireAuth } from '../middlewares/auth.js';
 
@@ -32,5 +33,6 @@ router.post('/', addChild);
 router.put('/:id', editChild);
 router.delete('/:id', removeChild);
 router.get('/:id/code', revealChildCode);
+router.post('/:id/session', updateSessionStatus);
 
 export default router;

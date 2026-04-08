@@ -1,0 +1,8 @@
+Sprint,Meta,Historias,Lo que queda logrado al cerrar,Rol lider,Riesgo principal,Notas de equipo
+Sprint 0,Ordenar el proyecto,"HU-01","Reglas, Trello, ramas, entorno y backlog listos",Camilo,Arrancar sin orden,"No programar fuerte sin cerrar esto"
+Sprint 1,Cerrar el acceso del tutor,"HU-02|HU-03|HU-04|HU-05","Tutor se registra, inicia sesion y backend protege rutas",Camilo,JWT o auth incompleta,"Ya tienen parte hecha; usar este sprint para consolidar y no asumir que todo ya esta estable"
+Sprint 2,Dejar vivo el portal tutor basico,"HU-06|HU-09|HU-10","Landing visible, tutor crea estudiantes y ve su grupo",Jonathan,Ruta crear estudiante o contrato API flojo,"Aqui ya se siente el producto"
+Sprint 3,Abrir el flujo del nino,"HU-15|HU-16|HU-21|HU-22","Nino entra con codigo y juega el primer nivel",Camilo,Minijuego aislado del sistema,"No hacer varios juegos; solo uno bien conectado"
+Sprint 4,Hacer que el juego produzca datos,"HU-23|HU-24|HU-25","El juego tiene niveles, guarda resultados y devuelve resumen",Cardona,Payload de resultados mal definido,"Usar el contrato del juego con backend antes de programar"
+Sprint 5,Cerrar el loop del tutor,"HU-07|HU-08|HU-11|HU-12|HU-13|HU-14|HU-26|HU-27","Dashboard tutor, CRUD de estudiantes y estadisticas por estudiante",Garces,Front y back desalineados,"Este sprint lleva el producto al estado web fuerte"
+Sprint 6,Llevarlo al estado visual y funcional objetivo,"HU-17|HU-18|HU-19|HU-20|HU-28|HU-29|HU-30|HU-31|HU-32|HU-33|HU-34|HU-35|HU-36","Kids completo, stats grupales, portal mobile y extras de demo",Dorado,Querer hacer demasiado al mismo tiempo,"Si el tiempo aprieta, dejar PDF al final y no romper lo ya estable"

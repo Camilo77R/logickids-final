@@ -219,3 +219,42 @@ export const getGroupStats = async (groupId, userId) => {
     recommendations: groupRecommendations,
   };
 };
+
+/**
+ * Obtiene las recomendaciones urgentes (Dashboard) desde la vista v_active_recommendations
+ * para los niños que pertenecen al tutor.
+ */
+export const getDashboardAlerts = async (userId) => {
+  // 1. Obtener grupos del tutor
+  const { data: groups } = await supabase
+    .from('groups')
+    .select('id')
+    .eq('user_id', userId);
+    
+  if (!groups || groups.length === 0) return [];
+  const groupIds = groups.map(g => g.id);
+
+  // 2. Obtener niños
+  const { data: children } = await supabase
+    .from('children')
+    .select('id')
+    .in('group_id', groupIds);
+    
+  const childIds = (children || []).map(c => c.id);
+
+  // 3. Consultar la vista
+  // Como Supabase OR complex es tedioso, traemos todo y filtramos en backend
+  const { data: alerts, error } = await supabase
+    .from('v_active_recommendations')
+    .select('*')
+    .order('severity_order', { ascending: true });
+
+  if (error) throw error;
+
+  // Filtrar solo los que correspondan al tutor
+  return alerts.filter(a => {
+    if (a.target_type === 'group') return groupIds.includes(a.target_id);
+    if (a.target_type === 'child') return childIds.includes(a.target_id);
+    return false;
+  }).slice(0, 5); // Max 5 alertas en el dashboard
+};

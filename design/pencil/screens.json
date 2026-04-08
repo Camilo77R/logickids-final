@@ -1,0 +1,125 @@
+{
+  "web": [
+    {
+      "id": "WEB-01",
+      "name": "Landing",
+      "route": "/",
+      "source": "logickids-frontend/src/pages/Landing.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-02",
+      "name": "Login",
+      "route": "/login",
+      "source": "logickids-frontend/src/pages/Login.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-03",
+      "name": "Register",
+      "route": "/register",
+      "source": "logickids-frontend/src/pages/Register.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-04",
+      "name": "Dashboard Tutor",
+      "route": "/dashboard",
+      "source": "logickids-frontend/src/pages/Dashboard.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-05",
+      "name": "Mi Grupo Empty",
+      "route": "/grupo",
+      "source": "logickids-frontend/src/pages/MyGroup.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-06",
+      "name": "Mi Grupo Filled",
+      "route": "/grupo",
+      "source": "logickids-frontend/src/pages/MyGroup.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-07",
+      "name": "Mi Grupo Modal Add Edit",
+      "route": "/grupo",
+      "source": "logickids-frontend/src/pages/MyGroup.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-08",
+      "name": "Mi Grupo Modal Delete",
+      "route": "/grupo",
+      "source": "logickids-frontend/src/pages/MyGroup.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-09",
+      "name": "Child Stats",
+      "route": "/grupo/:id",
+      "source": "logickids-frontend/src/pages/ChildStats.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-10",
+      "name": "Group Stats",
+      "route": "/estadisticas",
+      "source": "logickids-frontend/src/pages/GroupStats.jsx",
+      "frame": "1440x1024"
+    },
+    {
+      "id": "WEB-11",
+      "name": "Profile",
+      "route": "/perfil",
+      "source": "logickids-frontend/src/pages/Profile.jsx",
+      "frame": "1440x1024"
+    }
+  ],
+  "mobile": [
+    {
+      "id": "MOB-01",
+      "name": "Code Entry Empty",
+      "route": "/jugar",
+      "source": "logickids-frontend/src/pages/kids/CodeEntry.jsx",
+      "frame": "390x844"
+    },
+    {
+      "id": "MOB-02",
+      "name": "Code Entry Complete",
+      "route": "/jugar",
+      "source": "logickids-frontend/src/pages/kids/CodeEntry.jsx",
+      "frame": "390x844"
+    },
+    {
+      "id": "MOB-03",
+      "name": "Kids Dashboard",
+      "route": "/jugar/dashboard",
+      "source": "logickids-frontend/src/pages/kids/KidsDashboard.jsx",
+      "frame": "390x844"
+    },
+    {
+      "id": "MOB-04",
+      "name": "Kids Dashboard Exit Modal",
+      "route": "/jugar/dashboard",
+      "source": "logickids-frontend/src/pages/kids/KidsDashboard.jsx",
+      "frame": "390x844"
+    },
+    {
+      "id": "MOB-05",
+      "name": "Achievements",
+      "route": "/jugar/logros",
+      "source": "logickids-frontend/src/pages/kids/Achievements.jsx",
+      "frame": "390x844"
+    },
+    {
+      "id": "MOB-06",
+      "name": "Kids Profile",
+      "route": "/jugar/perfil",
+      "source": "logickids-frontend/src/pages/kids/KidsProfile.jsx",
+      "frame": "390x844"
+    }
+  ]
+}

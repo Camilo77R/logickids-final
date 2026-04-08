@@ -78,6 +78,8 @@ export const getChildrenByUser = async (userId) => {
       avatar_color,
       access_code,
       daily_limit_minutes,
+      is_session_active,
+      session_started_at,
       is_active,
       created_at,
       groups!inner (
@@ -223,6 +225,8 @@ export const findChildByCode = async (accessCode) => {
       avatar_color,
       access_code,
       daily_limit_minutes,
+      is_session_active,
+      session_started_at,
       is_active,
       groups (
         id,
@@ -246,5 +250,37 @@ export const findChildByCode = async (accessCode) => {
     throw err;
   }
 
+  if (!data.is_session_active) {
+    const err = new Error('Tu tutor aún no ha iniciado sesión contigo. ¡Dile que abra el aula! 🍎');
+    err.status = 403;
+    throw err;
+  }
+
+  return data;
+};
+
+/**
+ * Abre o cierra la sesión de un niño (supervisión del tutor).
+ * Parte central del nuevo foco del proyecto: Control del Tutor.
+ *
+ * @param {string} childId
+ * @param {string} userId - Para verificar ownership
+ * @param {boolean} active - TRUE para abrir, FALSE para cerrar
+ * @returns {object} Niño con estado actualizado
+ */
+export const toggleChildSession = async (childId, userId, active) => {
+  await assertChildOwnership(childId, userId);
+
+  const { data, error } = await supabase
+    .from('children')
+    .update({ 
+      is_session_active: active,
+      session_started_at: active ? new Date().toISOString() : null
+    })
+    .eq('id', childId)
+    .select('id, name, is_session_active, session_started_at, updated_at')
+    .single();
+
+  if (error) throw error;
   return data;
 };

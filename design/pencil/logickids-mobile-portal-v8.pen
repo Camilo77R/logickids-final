@@ -1,0 +1,6786 @@
+{
+  "version": "2.10",
+  "children": [
+    {
+      "type": "frame",
+      "id": "mob01",
+      "name": "MOB-01 Code Entry - Empty",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "rotation": 135,
+        "colors": [
+          {
+            "color": "#312E81",
+            "position": 0
+          },
+          {
+            "color": "#1E1B4B",
+            "position": 1
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5022",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#312E81",
+                "position": 0
+              },
+              {
+                "color": "#1E1B4B",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5018",
+          "x": 155,
+          "y": 88,
+          "width": 80,
+          "height": 80,
+          "fill": "#8B5CF6",
+          "cornerRadius": 24,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#8B5CF680"
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5019",
+          "x": 180,
+          "y": 110,
+          "content": "🎮",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 32,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5020",
+          "x": 118,
+          "y": 196,
+          "content": "¡Hola!",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 46,
+          "fontWeight": "900"
+        },
+        {
+          "type": "text",
+          "id": "txt5021",
+          "x": 56,
+          "y": 244,
+          "content": "Ingresa tu clave secreta para jugar",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 18,
+          "fontWeight": "700",
+          "width": 280,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "frame",
+          "id": "frm5001",
+          "name": "",
+          "x": 28,
+          "y": 260,
+          "width": 334,
+          "height": 350,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 28,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#00000033"
+          },
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5002",
+              "x": 26,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5003",
+              "x": 39,
+              "y": 78,
+              "content": " ",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5004",
+              "x": 74,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5005",
+              "x": 87,
+              "y": 78,
+              "content": " ",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5006",
+              "x": 122,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5007",
+              "x": 135,
+              "y": 78,
+              "content": " ",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5008",
+              "x": 170,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5009",
+              "x": 183,
+              "y": 78,
+              "content": " ",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5010",
+              "x": 218,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5011",
+              "x": 231,
+              "y": 78,
+              "content": " ",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5012",
+              "x": 266,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5013",
+              "x": 279,
+              "y": 78,
+              "content": " ",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "frame",
+              "id": "frm5015",
+              "name": "",
+              "x": 50,
+              "y": 182,
+              "width": 234,
+              "height": 58,
+              "layout": "none",
+              "fill": "#FFFFFF22",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 1
+              },
+              "cornerRadius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5014",
+                  "x": 78,
+                  "y": 18,
+                  "content": "¡A jugar!",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Nunito",
+                  "fontSize": 22,
+                  "fontWeight": "900"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5017",
+              "name": "",
+              "x": 86,
+              "y": 268,
+              "width": 162,
+              "height": 42,
+              "layout": "none",
+              "fill": "#FFFFFF16",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 1
+              },
+              "cornerRadius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5016",
+                  "x": 38,
+                  "y": 13,
+                  "content": "Volver a inicio",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Nunito",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "mob02",
+      "name": "MOB-02 Code Entry - Complete",
+      "x": 450,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "rotation": 135,
+        "colors": [
+          {
+            "color": "#312E81",
+            "position": 0
+          },
+          {
+            "color": "#1E1B4B",
+            "position": 1
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5044",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#312E81",
+                "position": 0
+              },
+              {
+                "color": "#1E1B4B",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5040",
+          "x": 155,
+          "y": 88,
+          "width": 80,
+          "height": 80,
+          "fill": "#8B5CF6",
+          "cornerRadius": 24,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#8B5CF680"
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5041",
+          "x": 180,
+          "y": 110,
+          "content": "🎮",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 32,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5042",
+          "x": 118,
+          "y": 196,
+          "content": "¡Hola!",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 46,
+          "fontWeight": "900"
+        },
+        {
+          "type": "text",
+          "id": "txt5043",
+          "x": 56,
+          "y": 244,
+          "content": "Ingresa tu clave secreta para jugar",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 18,
+          "fontWeight": "700",
+          "width": 280,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "frame",
+          "id": "frm5023",
+          "name": "",
+          "x": 28,
+          "y": 260,
+          "width": 334,
+          "height": 350,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 28,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#00000033"
+          },
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5024",
+              "x": 26,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#8B5CF6",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5025",
+              "x": 39,
+              "y": 78,
+              "content": "A",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5026",
+              "x": 74,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#8B5CF6",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5027",
+              "x": 87,
+              "y": 78,
+              "content": "B",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5028",
+              "x": 122,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#8B5CF6",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5029",
+              "x": 135,
+              "y": 78,
+              "content": "C",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5030",
+              "x": 170,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#8B5CF6",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5031",
+              "x": 183,
+              "y": 78,
+              "content": "1",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5032",
+              "x": 218,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#8B5CF6",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5033",
+              "x": 231,
+              "y": 78,
+              "content": "2",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5034",
+              "x": 266,
+              "y": 62,
+              "width": 40,
+              "height": 64,
+              "fill": "#00000033",
+              "stroke": {
+                "fill": "#8B5CF6",
+                "thickness": 2
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5035",
+              "x": 279,
+              "y": 78,
+              "content": "3",
+              "fill": "#FFFFFF",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "900"
+            },
+            {
+              "type": "frame",
+              "id": "frm5037",
+              "name": "",
+              "x": 50,
+              "y": 182,
+              "width": 234,
+              "height": 58,
+              "layout": "none",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "rotation": 135,
+                "colors": [
+                  {
+                    "color": "#8B5CF6",
+                    "position": 0
+                  },
+                  {
+                    "color": "#7C3AED",
+                    "position": 1
+                  }
+                ]
+              },
+              "stroke": {
+                "fill": "#FFFFFF00",
+                "thickness": 1
+              },
+              "cornerRadius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5036",
+                  "x": 78,
+                  "y": 18,
+                  "content": "¡A jugar!",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Nunito",
+                  "fontSize": 22,
+                  "fontWeight": "900"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5039",
+              "name": "",
+              "x": 86,
+              "y": 268,
+              "width": 162,
+              "height": 42,
+              "layout": "none",
+              "fill": "#FFFFFF16",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 1
+              },
+              "cornerRadius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5038",
+                  "x": 38,
+                  "y": 13,
+                  "content": "Volver a inicio",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Nunito",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "mob03",
+      "name": "MOB-03 Kids Dashboard",
+      "x": 900,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "rotation": 135,
+        "colors": [
+          {
+            "color": "#312E81",
+            "position": 0
+          },
+          {
+            "color": "#1E1B4B",
+            "position": 1
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5057",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#312E81",
+                "position": 0
+              },
+              {
+                "color": "#1E1B4B",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "id": "frm5046",
+          "name": "",
+          "x": 18,
+          "y": 24,
+          "width": 106,
+          "height": 42,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5045",
+              "x": 42,
+              "y": 13,
+              "content": "Salir",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 15,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5048",
+          "name": "",
+          "x": 220,
+          "y": 24,
+          "width": 72,
+          "height": 42,
+          "layout": "none",
+          "fill": "#F59E0B",
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5047",
+              "x": 16,
+              "y": 13,
+              "content": "12 ⭐",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 15,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5050",
+          "name": "",
+          "x": 302,
+          "y": 24,
+          "width": 70,
+          "height": 42,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5049",
+              "x": 16,
+              "y": 13,
+              "content": "Perfil",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 15,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5051",
+          "x": 95,
+          "y": 134,
+          "width": 200,
+          "height": 200,
+          "fill": "#F59E0B",
+          "stroke": {
+            "fill": "#FFFFFFCC",
+            "thickness": 6
+          },
+          "cornerRadius": 999,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#00000066"
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5052",
+          "x": 168,
+          "y": 180,
+          "content": "V",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 92,
+          "fontWeight": "900"
+        },
+        {
+          "type": "text",
+          "id": "txt5053",
+          "x": 68,
+          "y": 380,
+          "content": "¡Hola, Valeria!",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 34,
+          "fontWeight": "900",
+          "width": 260,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "frame",
+          "id": "frm5056",
+          "name": "",
+          "x": 52,
+          "y": 496,
+          "width": 286,
+          "height": 92,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#38BDF8",
+                "position": 0
+              },
+              {
+                "color": "#0284C7",
+                "position": 1
+              }
+            ]
+          },
+          "stroke": {
+            "fill": "#FFFFFF",
+            "thickness": 5
+          },
+          "cornerRadius": 999,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#0369A180"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5054",
+              "x": 64,
+              "y": 26,
+              "content": "▶",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 26,
+              "fontWeight": "900"
+            },
+            {
+              "type": "text",
+              "id": "txt5055",
+              "x": 112,
+              "y": 28,
+              "content": "¡JUGAR!",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 34,
+              "fontWeight": "900"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "mob04",
+      "name": "MOB-04 Kids Dashboard - Exit Modal",
+      "x": 1350,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "rotation": 135,
+        "colors": [
+          {
+            "color": "#312E81",
+            "position": 0
+          },
+          {
+            "color": "#1E1B4B",
+            "position": 1
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5070",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#312E81",
+                "position": 0
+              },
+              {
+                "color": "#1E1B4B",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "id": "frm5059",
+          "name": "",
+          "x": 18,
+          "y": 24,
+          "width": 106,
+          "height": 42,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5058",
+              "x": 42,
+              "y": 13,
+              "content": "Salir",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 15,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5061",
+          "name": "",
+          "x": 220,
+          "y": 24,
+          "width": 72,
+          "height": 42,
+          "layout": "none",
+          "fill": "#F59E0B",
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5060",
+              "x": 16,
+              "y": 13,
+              "content": "12 ⭐",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 15,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5063",
+          "name": "",
+          "x": 302,
+          "y": 24,
+          "width": 70,
+          "height": 42,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5062",
+              "x": 16,
+              "y": 13,
+              "content": "Perfil",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 15,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5064",
+          "x": 95,
+          "y": 134,
+          "width": 200,
+          "height": 200,
+          "fill": "#F59E0B",
+          "stroke": {
+            "fill": "#FFFFFFCC",
+            "thickness": 6
+          },
+          "cornerRadius": 999,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#00000066"
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5065",
+          "x": 168,
+          "y": 180,
+          "content": "V",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 92,
+          "fontWeight": "900"
+        },
+        {
+          "type": "text",
+          "id": "txt5066",
+          "x": 68,
+          "y": 380,
+          "content": "¡Hola, Valeria!",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 34,
+          "fontWeight": "900",
+          "width": 260,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "frame",
+          "id": "frm5069",
+          "name": "",
+          "x": 52,
+          "y": 496,
+          "width": 286,
+          "height": 92,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#38BDF8",
+                "position": 0
+              },
+              {
+                "color": "#0284C7",
+                "position": 1
+              }
+            ]
+          },
+          "stroke": {
+            "fill": "#FFFFFF",
+            "thickness": 5
+          },
+          "cornerRadius": 999,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#0369A180"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5067",
+              "x": 64,
+              "y": 26,
+              "content": "▶",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 26,
+              "fontWeight": "900"
+            },
+            {
+              "type": "text",
+              "id": "txt5068",
+              "x": 112,
+              "y": 28,
+              "content": "¡JUGAR!",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 34,
+              "fontWeight": "900"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5071",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#00000099"
+        },
+        {
+          "type": "frame",
+          "id": "frm5079",
+          "name": "",
+          "x": 35,
+          "y": 272,
+          "width": 320,
+          "height": 246,
+          "layout": "none",
+          "fill": "#FFFFFF26",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 28,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#00000055"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5072",
+              "x": 142,
+              "y": 26,
+              "content": "😢",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 46,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5073",
+              "x": 76,
+              "y": 96,
+              "content": "¿Ya te vas?",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 34,
+              "fontWeight": "900"
+            },
+            {
+              "type": "text",
+              "id": "txt5074",
+              "x": 54,
+              "y": 142,
+              "content": "Tus estrellas te estarán esperando.",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 16,
+              "fontWeight": "700",
+              "width": 212,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "frame",
+              "id": "frm5076",
+              "name": "",
+              "x": 26,
+              "y": 190,
+              "width": 120,
+              "height": 42,
+              "layout": "none",
+              "fill": "#FFFFFF22",
+              "stroke": {
+                "fill": "#FFFFFF33",
+                "thickness": 1
+              },
+              "cornerRadius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5075",
+                  "x": 28,
+                  "y": 13,
+                  "content": "Me quedo",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Nunito",
+                  "fontSize": 15,
+                  "fontWeight": "800"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5078",
+              "name": "",
+              "x": 170,
+              "y": 190,
+              "width": 124,
+              "height": 42,
+              "layout": "none",
+              "fill": "#EF4444",
+              "cornerRadius": 999,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5077",
+                  "x": 32,
+                  "y": 13,
+                  "content": "Sí, salir",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Nunito",
+                  "fontSize": 15,
+                  "fontWeight": "800"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "mob05",
+      "name": "MOB-05 Achievements",
+      "x": 0,
+      "y": 900,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "rotation": 135,
+        "colors": [
+          {
+            "color": "#312E81",
+            "position": 0
+          },
+          {
+            "color": "#1E1B4B",
+            "position": 1
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5106",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#312E81",
+                "position": 0
+              },
+              {
+                "color": "#1E1B4B",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "id": "frm5081",
+          "name": "",
+          "x": 18,
+          "y": 24,
+          "width": 90,
+          "height": 40,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5080",
+              "x": 22,
+              "y": 12,
+              "content": "Volver",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 14,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5083",
+          "name": "",
+          "x": 226,
+          "y": 24,
+          "width": 146,
+          "height": 40,
+          "layout": "none",
+          "fill": "#F59E0B",
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5082",
+              "x": 34,
+              "y": 12,
+              "content": "Mis Logros",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 14,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "txt5084",
+          "x": 38,
+          "y": 112,
+          "content": "¡Mira lo que has ganado! 🌟",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 34,
+          "fontWeight": "900",
+          "width": 310,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5085",
+          "x": 52,
+          "y": 244,
+          "width": 128,
+          "height": 128,
+          "fill": "#FFFFFF26",
+          "stroke": {
+            "fill": "#FFFFFF66",
+            "thickness": 2
+          },
+          "cornerRadius": 24
+        },
+        {
+          "type": "text",
+          "id": "txt5086",
+          "x": 90,
+          "y": 272,
+          "content": "🏆",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 46,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5087",
+          "x": 66,
+          "y": 382,
+          "content": "Desbloqueado",
+          "fill": "#FFFFFF",
+          "fontFamily": "Nunito",
+          "fontSize": 14,
+          "fontWeight": "800",
+          "width": 100,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5088",
+          "x": 210,
+          "y": 244,
+          "width": 128,
+          "height": 128,
+          "fill": "#FFFFFF26",
+          "stroke": {
+            "fill": "#FFFFFF66",
+            "thickness": 2
+          },
+          "cornerRadius": 24
+        },
+        {
+          "type": "text",
+          "id": "txt5089",
+          "x": 248,
+          "y": 272,
+          "content": "🔥",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 46,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5090",
+          "x": 224,
+          "y": 382,
+          "content": "Desbloqueado",
+          "fill": "#FFFFFF",
+          "fontFamily": "Nunito",
+          "fontSize": 14,
+          "fontWeight": "800",
+          "width": 100,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5091",
+          "x": 52,
+          "y": 418,
+          "width": 128,
+          "height": 128,
+          "fill": "#FFFFFF26",
+          "stroke": {
+            "fill": "#FFFFFF66",
+            "thickness": 2
+          },
+          "cornerRadius": 24
+        },
+        {
+          "type": "text",
+          "id": "txt5092",
+          "x": 90,
+          "y": 446,
+          "content": "⚡",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 46,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5093",
+          "x": 66,
+          "y": 556,
+          "content": "Desbloqueado",
+          "fill": "#FFFFFF",
+          "fontFamily": "Nunito",
+          "fontSize": 14,
+          "fontWeight": "800",
+          "width": 100,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5094",
+          "x": 210,
+          "y": 418,
+          "width": 128,
+          "height": 128,
+          "fill": "#00000033",
+          "stroke": {
+            "fill": "#FFFFFF22",
+            "thickness": 2
+          },
+          "cornerRadius": 24
+        },
+        {
+          "type": "text",
+          "id": "txt5095",
+          "x": 248,
+          "y": 446,
+          "content": "🗺️",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 46,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5096",
+          "x": 256,
+          "y": 458,
+          "content": "🔒",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 32,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5097",
+          "x": 224,
+          "y": 556,
+          "content": "Bloqueado",
+          "fill": "#D1D5DB",
+          "fontFamily": "Nunito",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "width": 100,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5098",
+          "x": 52,
+          "y": 592,
+          "width": 128,
+          "height": 128,
+          "fill": "#00000033",
+          "stroke": {
+            "fill": "#FFFFFF22",
+            "thickness": 2
+          },
+          "cornerRadius": 24
+        },
+        {
+          "type": "text",
+          "id": "txt5099",
+          "x": 90,
+          "y": 620,
+          "content": "🧠",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 46,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5100",
+          "x": 98,
+          "y": 632,
+          "content": "🔒",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 32,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5101",
+          "x": 66,
+          "y": 730,
+          "content": "Bloqueado",
+          "fill": "#D1D5DB",
+          "fontFamily": "Nunito",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "width": 100,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5102",
+          "x": 210,
+          "y": 592,
+          "width": 128,
+          "height": 128,
+          "fill": "#00000033",
+          "stroke": {
+            "fill": "#FFFFFF22",
+            "thickness": 2
+          },
+          "cornerRadius": 24
+        },
+        {
+          "type": "text",
+          "id": "txt5103",
+          "x": 248,
+          "y": 620,
+          "content": "👑",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 46,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5104",
+          "x": 256,
+          "y": 632,
+          "content": "🔒",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 32,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5105",
+          "x": 224,
+          "y": 730,
+          "content": "Bloqueado",
+          "fill": "#D1D5DB",
+          "fontFamily": "Nunito",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "width": 100,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "mob06",
+      "name": "MOB-06 Kids Profile",
+      "x": 450,
+      "y": 900,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": {
+        "type": "gradient",
+        "gradientType": "linear",
+        "rotation": 135,
+        "colors": [
+          {
+            "color": "#312E81",
+            "position": 0
+          },
+          {
+            "color": "#1E1B4B",
+            "position": 1
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5126",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#312E81",
+                "position": 0
+              },
+              {
+                "color": "#1E1B4B",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "id": "frm5108",
+          "name": "",
+          "x": 18,
+          "y": 24,
+          "width": 90,
+          "height": 40,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5107",
+              "x": 22,
+              "y": 12,
+              "content": "Volver",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 14,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5110",
+          "name": "",
+          "x": 234,
+          "y": 24,
+          "width": 138,
+          "height": 40,
+          "layout": "none",
+          "fill": "#F59E0B",
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5109",
+              "x": 34,
+              "y": 12,
+              "content": "Mi Avatar",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 14,
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5111",
+          "x": 125,
+          "y": 116,
+          "width": 140,
+          "height": 140,
+          "fill": "#8B5CF6",
+          "stroke": {
+            "fill": "#FFFFFFCC",
+            "thickness": 6
+          },
+          "cornerRadius": 999,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#FFFFFF55"
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5112",
+          "x": 175,
+          "y": 156,
+          "content": "V",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 64,
+          "fontWeight": "900"
+        },
+        {
+          "type": "text",
+          "id": "txt5113",
+          "x": 54,
+          "y": 292,
+          "content": "Elige tu color favorito",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 32,
+          "fontWeight": "900",
+          "width": 282,
+          "textGrowth": "fixed-width",
+          "textAlign": "center"
+        },
+        {
+          "type": "frame",
+          "id": "frm5114",
+          "name": "",
+          "x": 28,
+          "y": 360,
+          "width": 334,
+          "height": 220,
+          "layout": "none",
+          "fill": "#FFFFFF1A",
+          "stroke": {
+            "fill": "#FFFFFF33",
+            "thickness": 1
+          },
+          "cornerRadius": 28,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "#00000033"
+          },
+          "children": []
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5115",
+          "x": 62,
+          "y": 404,
+          "width": 50,
+          "height": 50,
+          "fill": "#6366F1",
+          "stroke": {
+            "fill": "#FFFFFF00",
+            "thickness": 0
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5116",
+          "x": 134,
+          "y": 404,
+          "width": 50,
+          "height": 50,
+          "fill": "#8B5CF6",
+          "stroke": {
+            "fill": "#FFFFFF",
+            "thickness": 4
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5117",
+          "x": 150,
+          "y": 414,
+          "content": "✓",
+          "fill": "#F1F5F9",
+          "fontFamily": "Nunito",
+          "fontSize": 24,
+          "fontWeight": "900"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5118",
+          "x": 206,
+          "y": 404,
+          "width": 50,
+          "height": 50,
+          "fill": "#10B981",
+          "stroke": {
+            "fill": "#FFFFFF00",
+            "thickness": 0
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5119",
+          "x": 278,
+          "y": 404,
+          "width": 50,
+          "height": 50,
+          "fill": "#F59E0B",
+          "stroke": {
+            "fill": "#FFFFFF00",
+            "thickness": 0
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5120",
+          "x": 62,
+          "y": 476,
+          "width": 50,
+          "height": 50,
+          "fill": "#EF4444",
+          "stroke": {
+            "fill": "#FFFFFF00",
+            "thickness": 0
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5121",
+          "x": 134,
+          "y": 476,
+          "width": 50,
+          "height": 50,
+          "fill": "#EC4899",
+          "stroke": {
+            "fill": "#FFFFFF00",
+            "thickness": 0
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5122",
+          "x": 206,
+          "y": 476,
+          "width": 50,
+          "height": 50,
+          "fill": "#38BDF8",
+          "stroke": {
+            "fill": "#FFFFFF00",
+            "thickness": 0
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5123",
+          "x": 278,
+          "y": 476,
+          "width": 50,
+          "height": 50,
+          "fill": "#84CC16",
+          "stroke": {
+            "fill": "#FFFFFF00",
+            "thickness": 0
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "frame",
+          "id": "frm5125",
+          "name": "",
+          "x": 58,
+          "y": 626,
+          "width": 274,
+          "height": 58,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#8B5CF6",
+                "position": 0
+              },
+              {
+                "color": "#7C3AED",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 999,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5124",
+              "x": 84,
+              "y": 18,
+              "content": "Guardar Color",
+              "fill": "#F1F5F9",
+              "fontFamily": "Nunito",
+              "fontSize": 22,
+              "fontWeight": "900"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm01",
+      "name": "WPM-01 Landing Mobile",
+      "x": 0,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5149",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5150",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5151",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5127",
+          "x": 22,
+          "y": 92,
+          "width": 346,
+          "height": 274,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#6366F118",
+                "position": 0
+              },
+              {
+                "color": "#A78BFA08",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 28
+        },
+        {
+          "type": "text",
+          "id": "txt5128",
+          "x": 34,
+          "y": 126,
+          "content": "Aprende lógica jugando",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 38,
+          "fontWeight": "800",
+          "width": 280,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "text",
+          "id": "txt5129",
+          "x": 34,
+          "y": 220,
+          "content": "Versión móvil del portal tutor, conservando la misma dirección visual.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "500",
+          "width": 270,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5131",
+          "name": "",
+          "x": 34,
+          "y": 284,
+          "width": 150,
+          "height": 54,
+          "layout": "none",
+          "fill": "#8B5CF6",
+          "cornerRadius": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5130",
+              "x": 24,
+              "y": 17,
+              "content": "Ingreso jóvenes",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5133",
+          "name": "",
+          "x": 198,
+          "y": 284,
+          "width": 146,
+          "height": 54,
+          "layout": "none",
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5132",
+              "x": 34,
+              "y": 17,
+              "content": "Soy tutor",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5136",
+          "name": "",
+          "x": 22,
+          "y": 392,
+          "width": 346,
+          "height": 124,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5134",
+              "x": 18,
+              "y": 18,
+              "content": "Impacto rápido",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5135",
+              "x": 18,
+              "y": 42,
+              "content": "Resumen de la hero stats",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 310,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "txt5137",
+          "x": 42,
+          "y": 442,
+          "content": "7-10 años",
+          "fill": "#818CF8",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5138",
+          "x": 178,
+          "y": 442,
+          "content": "6 habilidades",
+          "fill": "#10B981",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5139",
+          "x": 42,
+          "y": 476,
+          "content": "100% personalizado",
+          "fill": "#A78BFA",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "txt5140",
+          "x": 22,
+          "y": 556,
+          "content": "Todo lo que necesitas",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "frame",
+          "id": "frm5142",
+          "name": "",
+          "x": 22,
+          "y": 600,
+          "width": 346,
+          "height": 42,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5141",
+              "x": 16,
+              "y": 12,
+              "content": "Pensamiento computacional",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5144",
+          "name": "",
+          "x": 22,
+          "y": 654,
+          "width": 346,
+          "height": 42,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5143",
+              "x": 16,
+              "y": 12,
+              "content": "Estadísticas",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5146",
+          "name": "",
+          "x": 22,
+          "y": 708,
+          "width": 346,
+          "height": 42,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5145",
+              "x": 16,
+              "y": 12,
+              "content": "Gestión de grupos",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5148",
+          "name": "",
+          "x": 22,
+          "y": 762,
+          "width": 346,
+          "height": 42,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5147",
+              "x": 16,
+              "y": 12,
+              "content": "Control parental",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm02",
+      "name": "WPM-02 Login Mobile",
+      "x": 450,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5152",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5153",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5154",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "frame",
+          "id": "frm5168",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 346,
+          "height": 430,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 24,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5155",
+              "x": 113,
+              "y": 24,
+              "width": 120,
+              "height": 42,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "rotation": 135,
+                "colors": [
+                  {
+                    "color": "#6366F1",
+                    "position": 0
+                  },
+                  {
+                    "color": "#A78BFA",
+                    "position": 1
+                  }
+                ]
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5156",
+              "x": 136,
+              "y": 36,
+              "content": "LogicKids",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "800"
+            },
+            {
+              "type": "text",
+              "id": "txt5157",
+              "x": 73,
+              "y": 94,
+              "content": "Iniciar sesión",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "800",
+              "width": 200,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "text",
+              "id": "txt5158",
+              "x": 38,
+              "y": 130,
+              "content": "Regresa al panel del tutor y revisa el progreso.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 270,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "text",
+              "id": "txt5159",
+              "x": 22,
+              "y": 186,
+              "content": "Correo electrónico",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5160",
+              "x": 22,
+              "y": 208,
+              "width": 302,
+              "height": 50,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5161",
+              "x": 38,
+              "y": 226,
+              "content": "tu@correo.com",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5162",
+              "x": 22,
+              "y": 284,
+              "content": "Contraseña",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5163",
+              "x": 22,
+              "y": 306,
+              "width": 302,
+              "height": 50,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#EF4444",
+                "thickness": 1
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5164",
+              "x": 38,
+              "y": 324,
+              "content": "••••••••",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5165",
+              "x": 22,
+              "y": 366,
+              "content": "Error: correo o contraseña inválidos",
+              "fill": "#FCA5A5",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "frm5167",
+              "name": "",
+              "x": 22,
+              "y": 396,
+              "width": 302,
+              "height": 52,
+              "layout": "none",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "rotation": 135,
+                "colors": [
+                  {
+                    "color": "#6366F1",
+                    "position": 0
+                  },
+                  {
+                    "color": "#4F46E5",
+                    "position": 1
+                  }
+                ]
+              },
+              "cornerRadius": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5166",
+                  "x": 112,
+                  "y": 17,
+                  "content": "Continuar",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm03",
+      "name": "WPM-03 Register Mobile",
+      "x": 900,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5169",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5170",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5171",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "frame",
+          "id": "frm5196",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 346,
+          "height": 566,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 24,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5172",
+              "x": 76,
+              "y": 24,
+              "content": "Crea tu cuenta",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "800",
+              "width": 194,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "text",
+              "id": "txt5173",
+              "x": 54,
+              "y": 60,
+              "content": "Registro para tutores o familias.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 238,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "frame",
+              "id": "frm5176",
+              "name": "",
+              "x": 22,
+              "y": 100,
+              "width": 140,
+              "height": 72,
+              "layout": "none",
+              "fill": "#6366F11A",
+              "stroke": {
+                "fill": "#6366F1",
+                "thickness": 1
+              },
+              "cornerRadius": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5174",
+                  "x": 16,
+                  "y": 20,
+                  "content": "Tutor / Docente",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "txt5175",
+                  "x": 16,
+                  "y": 42,
+                  "content": "Gestiono un salón",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5179",
+              "name": "",
+              "x": 184,
+              "y": 100,
+              "width": 140,
+              "height": 72,
+              "layout": "none",
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5177",
+                  "x": 16,
+                  "y": 20,
+                  "content": "Padre / Madre",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "txt5178",
+                  "x": 16,
+                  "y": 42,
+                  "content": "Acompaño a mi hijo",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5192",
+              "name": "",
+              "x": 22,
+              "y": 188,
+              "width": 302,
+              "height": 346,
+              "layout": "none",
+              "fill": "#10192D",
+              "stroke": {
+                "fill": "#22314F",
+                "thickness": 1
+              },
+              "cornerRadius": 18,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5180",
+                  "x": 18,
+                  "y": 18,
+                  "content": "Nombre completo",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rec5181",
+                  "x": 18,
+                  "y": 40,
+                  "width": 266,
+                  "height": 48,
+                  "fill": "#131F35",
+                  "stroke": {
+                    "fill": "#1F2B46",
+                    "thickness": 1
+                  },
+                  "cornerRadius": 14
+                },
+                {
+                  "type": "text",
+                  "id": "txt5182",
+                  "x": 34,
+                  "y": 57,
+                  "content": "María García López",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "txt5183",
+                  "x": 18,
+                  "y": 98,
+                  "content": "Correo electrónico",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rec5184",
+                  "x": 18,
+                  "y": 120,
+                  "width": 266,
+                  "height": 48,
+                  "fill": "#131F35",
+                  "stroke": {
+                    "fill": "#1F2B46",
+                    "thickness": 1
+                  },
+                  "cornerRadius": 14
+                },
+                {
+                  "type": "text",
+                  "id": "txt5185",
+                  "x": 34,
+                  "y": 137,
+                  "content": "maria@colegio.edu.co",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "txt5186",
+                  "x": 18,
+                  "y": 178,
+                  "content": "Contraseña",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rec5187",
+                  "x": 18,
+                  "y": 200,
+                  "width": 266,
+                  "height": 48,
+                  "fill": "#131F35",
+                  "stroke": {
+                    "fill": "#1F2B46",
+                    "thickness": 1
+                  },
+                  "cornerRadius": 14
+                },
+                {
+                  "type": "text",
+                  "id": "txt5188",
+                  "x": 34,
+                  "y": 217,
+                  "content": "Mínimo 6 caracteres",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "txt5189",
+                  "x": 18,
+                  "y": 258,
+                  "content": "Institución",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rec5190",
+                  "x": 18,
+                  "y": 280,
+                  "width": 266,
+                  "height": 48,
+                  "fill": "#131F35",
+                  "stroke": {
+                    "fill": "#1F2B46",
+                    "thickness": 1
+                  },
+                  "cornerRadius": 14
+                },
+                {
+                  "type": "text",
+                  "id": "txt5191",
+                  "x": 34,
+                  "y": 297,
+                  "content": "Colegio Innovar del Cauca",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5194",
+              "name": "",
+              "x": 22,
+              "y": 506,
+              "width": 302,
+              "height": 52,
+              "layout": "none",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "rotation": 135,
+                "colors": [
+                  {
+                    "color": "#6366F1",
+                    "position": 0
+                  },
+                  {
+                    "color": "#4F46E5",
+                    "position": 1
+                  }
+                ]
+              },
+              "cornerRadius": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5193",
+                  "x": 102,
+                  "y": 17,
+                  "content": "Crear cuenta",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "txt5195",
+              "x": 52,
+              "y": 578,
+              "content": "Al registrarte aceptas los términos de uso.",
+              "fill": "#4B5563",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500",
+              "width": 240,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm04",
+      "name": "WPM-04 Dashboard Mobile",
+      "x": 1350,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5197",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5198",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5199",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5200",
+          "x": 22,
+          "y": 98,
+          "content": "Buenas tardes, Camilo",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5201",
+          "x": 22,
+          "y": 134,
+          "content": "Resumen del tutor en una columna.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5204",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 166,
+          "height": 108,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5202",
+              "x": 18,
+              "y": 18,
+              "content": "Estudiantes",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5203",
+              "x": 18,
+              "y": 42,
+              "content": "12 en tu grupo",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 130,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5207",
+          "name": "",
+          "x": 202,
+          "y": 184,
+          "width": 166,
+          "height": 108,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5205",
+              "x": 18,
+              "y": 18,
+              "content": "Precisión",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5206",
+              "x": 18,
+              "y": 42,
+              "content": "82% promedio",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 130,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5210",
+          "name": "",
+          "x": 22,
+          "y": 306,
+          "width": 346,
+          "height": 250,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5208",
+              "x": 18,
+              "y": 18,
+              "content": "Mi grupo",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5209",
+              "x": 18,
+              "y": 42,
+              "content": "Acceso rápido a los estudiantes",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 310,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5211",
+          "x": 40,
+          "y": 360,
+          "width": 310,
+          "height": 40,
+          "fill": "#131F35",
+          "cornerRadius": 12
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5212",
+          "x": 52,
+          "y": 368,
+          "width": 24,
+          "height": 24,
+          "fill": "#6366F1",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5213",
+          "x": 92,
+          "y": 372,
+          "content": "Valeria",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "txt5214",
+          "x": 320,
+          "y": 372,
+          "content": "Ver",
+          "fill": "#818CF8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5215",
+          "x": 40,
+          "y": 414,
+          "width": 310,
+          "height": 40,
+          "fill": "#131F35",
+          "cornerRadius": 12
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5216",
+          "x": 52,
+          "y": 422,
+          "width": 24,
+          "height": 24,
+          "fill": "#10B981",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5217",
+          "x": 92,
+          "y": 426,
+          "content": "Tomás",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "txt5218",
+          "x": 320,
+          "y": 426,
+          "content": "Ver",
+          "fill": "#818CF8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5219",
+          "x": 40,
+          "y": 468,
+          "width": 310,
+          "height": 40,
+          "fill": "#131F35",
+          "cornerRadius": 12
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5220",
+          "x": 52,
+          "y": 476,
+          "width": 24,
+          "height": 24,
+          "fill": "#F59E0B",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5221",
+          "x": 92,
+          "y": 480,
+          "content": "Luna",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "txt5222",
+          "x": 320,
+          "y": 480,
+          "content": "Ver",
+          "fill": "#818CF8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "frm5224",
+          "name": "",
+          "x": 22,
+          "y": 576,
+          "width": 346,
+          "height": 196,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5223",
+              "x": 18,
+              "y": 18,
+              "content": "Acciones rápidas",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5226",
+          "name": "",
+          "x": 40,
+          "y": 620,
+          "width": 310,
+          "height": 34,
+          "layout": "none",
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5225",
+              "x": 16,
+              "y": 9,
+              "content": "Agregar niño",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5228",
+          "name": "",
+          "x": 40,
+          "y": 664,
+          "width": 310,
+          "height": 34,
+          "layout": "none",
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5227",
+              "x": 16,
+              "y": 9,
+              "content": "Ver estadísticas",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5230",
+          "name": "",
+          "x": 40,
+          "y": 708,
+          "width": 310,
+          "height": 34,
+          "layout": "none",
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5229",
+              "x": 16,
+              "y": 9,
+              "content": "Ir a perfil",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm05",
+      "name": "WPM-05 MyGroup Mobile",
+      "x": 1800,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5231",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5232",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5233",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5234",
+          "x": 22,
+          "y": 98,
+          "content": "Mi grupo",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5235",
+          "x": 22,
+          "y": 134,
+          "content": "Gestiona estudiantes y sus códigos desde teléfono.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5237",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 170,
+          "height": 46,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5236",
+              "x": 16,
+              "y": 14,
+              "content": "Buscar...",
+              "fill": "#4B5563",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5239",
+          "name": "",
+          "x": 206,
+          "y": 184,
+          "width": 162,
+          "height": 46,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#6366F1",
+                "position": 0
+              },
+              {
+                "color": "#4F46E5",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5238",
+              "x": 56,
+              "y": 14,
+              "content": "Agregar",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5248",
+          "name": "",
+          "x": 22,
+          "y": 254,
+          "width": 346,
+          "height": 176,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5240",
+              "x": 18,
+              "y": 18,
+              "width": 38,
+              "height": 38,
+              "fill": "#6366F1",
+              "cornerRadius": 999
+            },
+            {
+              "type": "text",
+              "id": "txt5241",
+              "x": 72,
+              "y": 22,
+              "content": "Valeria Sánchez",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5242",
+              "x": 72,
+              "y": 46,
+              "content": "8 años · límite 30 min",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5243",
+              "x": 18,
+              "y": 82,
+              "content": "Código de acceso",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5244",
+              "x": 18,
+              "y": 102,
+              "width": 310,
+              "height": 40,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 12
+            },
+            {
+              "type": "text",
+              "id": "txt5245",
+              "x": 32,
+              "y": 114,
+              "content": "••••••",
+              "fill": "#818CF8",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "frm5247",
+              "name": "",
+              "x": 18,
+              "y": 148,
+              "width": 310,
+              "height": 22,
+              "layout": "none",
+              "fill": "#F59E0B14",
+              "stroke": {
+                "fill": "#F59E0B55",
+                "thickness": 1
+              },
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5246",
+                  "x": 10,
+                  "y": 5,
+                  "content": "Edad fuera de 7-10: mostrar advertencia si aplica.",
+                  "fill": "#FCD34D",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "500",
+                  "width": 286,
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5257",
+          "name": "",
+          "x": 22,
+          "y": 448,
+          "width": 346,
+          "height": 176,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5249",
+              "x": 18,
+              "y": 18,
+              "width": 38,
+              "height": 38,
+              "fill": "#10B981",
+              "cornerRadius": 999
+            },
+            {
+              "type": "text",
+              "id": "txt5250",
+              "x": 72,
+              "y": 22,
+              "content": "Tomás Muñoz",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5251",
+              "x": 72,
+              "y": 46,
+              "content": "8 años · límite 30 min",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5252",
+              "x": 18,
+              "y": 82,
+              "content": "Código de acceso",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5253",
+              "x": 18,
+              "y": 102,
+              "width": 310,
+              "height": 40,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 12
+            },
+            {
+              "type": "text",
+              "id": "txt5254",
+              "x": 32,
+              "y": 114,
+              "content": "••••••",
+              "fill": "#818CF8",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "frm5256",
+              "name": "",
+              "x": 18,
+              "y": 148,
+              "width": 310,
+              "height": 22,
+              "layout": "none",
+              "fill": "#F59E0B14",
+              "stroke": {
+                "fill": "#F59E0B55",
+                "thickness": 1
+              },
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5255",
+                  "x": 10,
+                  "y": 5,
+                  "content": "Edad fuera de 7-10: mostrar advertencia si aplica.",
+                  "fill": "#FCD34D",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "500",
+                  "width": 286,
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm06",
+      "name": "WPM-06 ChildStats Mobile",
+      "x": 2250,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5258",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5259",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5260",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5261",
+          "x": 22,
+          "y": 98,
+          "content": "Valeria Sánchez",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5262",
+          "x": 22,
+          "y": 134,
+          "content": "8 años · límite 30 min · hoy 18 min.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5265",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 166,
+          "height": 98,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5263",
+              "x": 18,
+              "y": 18,
+              "content": "Precisión",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5264",
+              "x": 18,
+              "y": 42,
+              "content": "86%",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 130,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5268",
+          "name": "",
+          "x": 202,
+          "y": 184,
+          "width": 166,
+          "height": 98,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5266",
+              "x": 18,
+              "y": 18,
+              "content": "Sesiones",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5267",
+              "x": 18,
+              "y": 42,
+              "content": "24",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 130,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5271",
+          "name": "",
+          "x": 22,
+          "y": 300,
+          "width": 346,
+          "height": 206,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5269",
+              "x": 18,
+              "y": 18,
+              "content": "Precisión semanal",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5270",
+              "x": 18,
+              "y": 42,
+              "content": "Evolución resumida",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 310,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5272",
+          "x": 42,
+          "y": 448,
+          "width": 40,
+          "height": 18,
+          "fill": "#1A2845",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5273",
+          "x": 42,
+          "y": 418,
+          "width": 40,
+          "height": 48,
+          "fill": "#6366F1",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5274",
+          "x": 94,
+          "y": 448,
+          "width": 40,
+          "height": 18,
+          "fill": "#1A2845",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5275",
+          "x": 94,
+          "y": 392,
+          "width": 40,
+          "height": 74,
+          "fill": "#818CF8",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5276",
+          "x": 146,
+          "y": 448,
+          "width": 40,
+          "height": 18,
+          "fill": "#1A2845",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5277",
+          "x": 146,
+          "y": 410,
+          "width": 40,
+          "height": 56,
+          "fill": "#6366F1",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5278",
+          "x": 198,
+          "y": 448,
+          "width": 40,
+          "height": 18,
+          "fill": "#1A2845",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5279",
+          "x": 198,
+          "y": 382,
+          "width": 40,
+          "height": 84,
+          "fill": "#818CF8",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5280",
+          "x": 250,
+          "y": 448,
+          "width": 40,
+          "height": 18,
+          "fill": "#1A2845",
+          "cornerRadius": 8
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5281",
+          "x": 250,
+          "y": 426,
+          "width": 40,
+          "height": 40,
+          "fill": "#6366F1",
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "txt5282",
+          "x": 54,
+          "y": 474,
+          "content": "S1",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5283",
+          "x": 106,
+          "y": 474,
+          "content": "S2",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5284",
+          "x": 158,
+          "y": 474,
+          "content": "S3",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5285",
+          "x": 210,
+          "y": 474,
+          "content": "S4",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5286",
+          "x": 262,
+          "y": 474,
+          "content": "S5",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "frm5289",
+          "name": "",
+          "x": 22,
+          "y": 526,
+          "width": 346,
+          "height": 252,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5287",
+              "x": 18,
+              "y": 18,
+              "content": "Recomendaciones",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5288",
+              "x": 18,
+              "y": 42,
+              "content": "Acciones útiles para tutor y hogar",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 310,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5292",
+          "name": "",
+          "x": 40,
+          "y": 578,
+          "width": 310,
+          "height": 44,
+          "layout": "none",
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5290",
+              "x": 12,
+              "y": 11,
+              "content": "🧠",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5291",
+              "x": 40,
+              "y": 14,
+              "content": "Trabajar patrones y semejanzas.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 246,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5295",
+          "name": "",
+          "x": 40,
+          "y": 636,
+          "width": 310,
+          "height": 44,
+          "layout": "none",
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5293",
+              "x": 12,
+              "y": 11,
+              "content": "🏡",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5294",
+              "x": 40,
+              "y": 14,
+              "content": "Practicar secuencias en casa.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 246,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5298",
+          "name": "",
+          "x": 40,
+          "y": 694,
+          "width": 310,
+          "height": 44,
+          "layout": "none",
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5296",
+              "x": 12,
+              "y": 11,
+              "content": "⭐",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5297",
+              "x": 40,
+              "y": 14,
+              "content": "Mantener ejercicios de memoria visual.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 246,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm07",
+      "name": "WPM-07 GroupStats Mobile",
+      "x": 2700,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5299",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5300",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5301",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5302",
+          "x": 22,
+          "y": 98,
+          "content": "Análisis del grupo",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5303",
+          "x": 22,
+          "y": 134,
+          "content": "Métricas del tutor apiladas para lectura rápida.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5306",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 166,
+          "height": 98,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5304",
+              "x": 18,
+              "y": 18,
+              "content": "Estudiantes",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5305",
+              "x": 18,
+              "y": 42,
+              "content": "12",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 130,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5309",
+          "name": "",
+          "x": 202,
+          "y": 184,
+          "width": 166,
+          "height": 98,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5307",
+              "x": 18,
+              "y": 18,
+              "content": "Promedio",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5308",
+              "x": 18,
+              "y": 42,
+              "content": "82%",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 130,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5312",
+          "name": "",
+          "x": 22,
+          "y": 300,
+          "width": 346,
+          "height": 238,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5310",
+              "x": 18,
+              "y": 18,
+              "content": "Habilidades del grupo",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5311",
+              "x": 18,
+              "y": 42,
+              "content": "Comparación resumida",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 310,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "txt5313",
+          "x": 40,
+          "y": 356,
+          "content": "Clasificación",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5314",
+          "x": 40,
+          "y": 380,
+          "width": 276,
+          "height": 12,
+          "fill": "#1A2845",
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5315",
+          "x": 40,
+          "y": 380,
+          "width": 214,
+          "height": 12,
+          "fill": "#8B5CF6",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5316",
+          "x": 326,
+          "y": 378,
+          "content": "78%",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5317",
+          "x": 40,
+          "y": 414,
+          "content": "Secuencias",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5318",
+          "x": 40,
+          "y": 438,
+          "width": 276,
+          "height": 12,
+          "fill": "#1A2845",
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5319",
+          "x": 40,
+          "y": 438,
+          "width": 168,
+          "height": 12,
+          "fill": "#8B5CF6",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5320",
+          "x": 326,
+          "y": 436,
+          "content": "61%",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5321",
+          "x": 40,
+          "y": 472,
+          "content": "Memoria",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5322",
+          "x": 40,
+          "y": 496,
+          "width": 276,
+          "height": 12,
+          "fill": "#1A2845",
+          "cornerRadius": 999
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5323",
+          "x": 40,
+          "y": 496,
+          "width": 236,
+          "height": 12,
+          "fill": "#8B5CF6",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5324",
+          "x": 326,
+          "y": 494,
+          "content": "86%",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "frm5327",
+          "name": "",
+          "x": 22,
+          "y": 558,
+          "width": 346,
+          "height": 154,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5325",
+              "x": 18,
+              "y": 18,
+              "content": "Top 3",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5326",
+              "x": 18,
+              "y": 42,
+              "content": "Mejor desempeño del grupo",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 310,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5328",
+          "x": 40,
+          "y": 596,
+          "width": 22,
+          "height": 22,
+          "fill": "#F59E0B",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5329",
+          "x": 48,
+          "y": 601,
+          "content": "1",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5330",
+          "x": 76,
+          "y": 600,
+          "content": "Valeria",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "txt5331",
+          "x": 300,
+          "y": 600,
+          "content": "92%",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5332",
+          "x": 40,
+          "y": 630,
+          "width": 22,
+          "height": 22,
+          "fill": "#94A3B8",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5333",
+          "x": 48,
+          "y": 635,
+          "content": "2",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5334",
+          "x": 76,
+          "y": 634,
+          "content": "Tomás",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "txt5335",
+          "x": 300,
+          "y": 634,
+          "content": "88%",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5336",
+          "x": 40,
+          "y": 664,
+          "width": 22,
+          "height": 22,
+          "fill": "#B45309",
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5337",
+          "x": 48,
+          "y": 669,
+          "content": "3",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5338",
+          "x": 76,
+          "y": 668,
+          "content": "Luna",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "txt5339",
+          "x": 300,
+          "y": 668,
+          "content": "84%",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "frm5342",
+          "name": "",
+          "x": 22,
+          "y": 730,
+          "width": 346,
+          "height": 72,
+          "layout": "none",
+          "fill": "#6366F114",
+          "stroke": {
+            "fill": "#6366F144",
+            "thickness": 1
+          },
+          "cornerRadius": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5340",
+              "x": 18,
+              "y": 16,
+              "content": "Recomendación",
+              "fill": "#818CF8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5341",
+              "x": 18,
+              "y": 36,
+              "content": "Reforzar secuencias y series con ejercicios más cortos.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 286,
+              "textGrowth": "fixed-width"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm08",
+      "name": "WPM-08 Profile Mobile",
+      "x": 3150,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5343",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5344",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5345",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5346",
+          "x": 22,
+          "y": 98,
+          "content": "Mi perfil",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5347",
+          "x": 22,
+          "y": 134,
+          "content": "Gestiona tu información personal.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5348",
+          "x": 131,
+          "y": 184,
+          "width": 128,
+          "height": 128,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#6366F1",
+                "position": 0
+              },
+              {
+                "color": "#A78BFA",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 999
+        },
+        {
+          "type": "text",
+          "id": "txt5349",
+          "x": 172,
+          "y": 224,
+          "content": "MC",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 42,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5350",
+          "x": 22,
+          "y": 352,
+          "content": "Correo electrónico",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5351",
+          "x": 22,
+          "y": 374,
+          "width": 346,
+          "height": 50,
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "txt5352",
+          "x": 38,
+          "y": 392,
+          "content": "correo@institucion.edu",
+          "fill": "#4B5563",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5353",
+          "x": 22,
+          "y": 444,
+          "content": "Nombre completo",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5354",
+          "x": 22,
+          "y": 466,
+          "width": 346,
+          "height": 50,
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "txt5355",
+          "x": 38,
+          "y": 484,
+          "content": "Nombre del tutor",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "500"
+        },
+        {
+          "type": "text",
+          "id": "txt5356",
+          "x": 22,
+          "y": 536,
+          "content": "Institución educativa",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "500"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5357",
+          "x": 22,
+          "y": 558,
+          "width": 346,
+          "height": 50,
+          "fill": "#131F35",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "txt5358",
+          "x": 38,
+          "y": 576,
+          "content": "Institución educativa",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "500"
+        },
+        {
+          "type": "frame",
+          "id": "frm5360",
+          "name": "",
+          "x": 22,
+          "y": 662,
+          "width": 346,
+          "height": 52,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#6366F1",
+                "position": 0
+              },
+              {
+                "color": "#4F46E5",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5359",
+              "x": 108,
+              "y": 17,
+              "content": "Guardar cambios",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm09",
+      "name": "WPM-09 MyGroup Empty Mobile",
+      "x": 3600,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5361",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5362",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5363",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5364",
+          "x": 22,
+          "y": 98,
+          "content": "Mi grupo",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5365",
+          "x": 22,
+          "y": 134,
+          "content": "Empieza agregando tu primer estudiante.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5367",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 170,
+          "height": 46,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5366",
+              "x": 16,
+              "y": 14,
+              "content": "Buscar...",
+              "fill": "#4B5563",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5369",
+          "name": "",
+          "x": 206,
+          "y": 184,
+          "width": 162,
+          "height": 46,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#6366F1",
+                "position": 0
+              },
+              {
+                "color": "#4F46E5",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5368",
+              "x": 56,
+              "y": 14,
+              "content": "Agregar",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5376",
+          "name": "",
+          "x": 22,
+          "y": 254,
+          "width": 346,
+          "height": 300,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 22,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5370",
+              "x": 144,
+              "y": 38,
+              "content": "👨‍🎓",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 52,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5371",
+              "x": 88,
+              "y": 112,
+              "content": "Tu grupo está",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 26,
+              "fontWeight": "800",
+              "width": 170,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "text",
+              "id": "txt5372",
+              "x": 126,
+              "y": 144,
+              "content": "vacío",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 26,
+              "fontWeight": "800",
+              "width": 94,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "text",
+              "id": "txt5373",
+              "x": 52,
+              "y": 192,
+              "content": "Agrega tu primer estudiante y genera su código de acceso.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 242,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "frame",
+              "id": "frm5375",
+              "name": "",
+              "x": 52,
+              "y": 236,
+              "width": 242,
+              "height": 52,
+              "layout": "none",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "rotation": 135,
+                "colors": [
+                  {
+                    "color": "#6366F1",
+                    "position": 0
+                  },
+                  {
+                    "color": "#4F46E5",
+                    "position": 1
+                  }
+                ]
+              },
+              "cornerRadius": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5374",
+                  "x": 48,
+                  "y": 17,
+                  "content": "Agregar primer estudiante",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm10",
+      "name": "WPM-10 MyGroup Modal Add Edit Mobile",
+      "x": 4050,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5377",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5378",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5379",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5380",
+          "x": 22,
+          "y": 98,
+          "content": "Mi grupo",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5381",
+          "x": 22,
+          "y": 134,
+          "content": "Gestiona estudiantes y sus códigos desde teléfono.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5383",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 170,
+          "height": 46,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5382",
+              "x": 16,
+              "y": 14,
+              "content": "Buscar...",
+              "fill": "#4B5563",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5385",
+          "name": "",
+          "x": 206,
+          "y": 184,
+          "width": 162,
+          "height": 46,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#6366F1",
+                "position": 0
+              },
+              {
+                "color": "#4F46E5",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5384",
+              "x": 56,
+              "y": 14,
+              "content": "Agregar",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5394",
+          "name": "",
+          "x": 22,
+          "y": 254,
+          "width": 346,
+          "height": 176,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5386",
+              "x": 18,
+              "y": 18,
+              "width": 38,
+              "height": 38,
+              "fill": "#6366F1",
+              "cornerRadius": 999
+            },
+            {
+              "type": "text",
+              "id": "txt5387",
+              "x": 72,
+              "y": 22,
+              "content": "Valeria Sánchez",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5388",
+              "x": 72,
+              "y": 46,
+              "content": "8 años · límite 30 min",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5389",
+              "x": 18,
+              "y": 82,
+              "content": "Código de acceso",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5390",
+              "x": 18,
+              "y": 102,
+              "width": 310,
+              "height": 40,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 12
+            },
+            {
+              "type": "text",
+              "id": "txt5391",
+              "x": 32,
+              "y": 114,
+              "content": "••••••",
+              "fill": "#818CF8",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "frm5393",
+              "name": "",
+              "x": 18,
+              "y": 148,
+              "width": 310,
+              "height": 22,
+              "layout": "none",
+              "fill": "#F59E0B14",
+              "stroke": {
+                "fill": "#F59E0B55",
+                "thickness": 1
+              },
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5392",
+                  "x": 10,
+                  "y": 5,
+                  "content": "Edad fuera de 7-10: mostrar advertencia si aplica.",
+                  "fill": "#FCD34D",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "500",
+                  "width": 286,
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5403",
+          "name": "",
+          "x": 22,
+          "y": 448,
+          "width": 346,
+          "height": 176,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5395",
+              "x": 18,
+              "y": 18,
+              "width": 38,
+              "height": 38,
+              "fill": "#10B981",
+              "cornerRadius": 999
+            },
+            {
+              "type": "text",
+              "id": "txt5396",
+              "x": 72,
+              "y": 22,
+              "content": "Tomás Muñoz",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5397",
+              "x": 72,
+              "y": 46,
+              "content": "8 años · límite 30 min",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5398",
+              "x": 18,
+              "y": 82,
+              "content": "Código de acceso",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5399",
+              "x": 18,
+              "y": 102,
+              "width": 310,
+              "height": 40,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 12
+            },
+            {
+              "type": "text",
+              "id": "txt5400",
+              "x": 32,
+              "y": 114,
+              "content": "••••••",
+              "fill": "#818CF8",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "frm5402",
+              "name": "",
+              "x": 18,
+              "y": 148,
+              "width": 310,
+              "height": 22,
+              "layout": "none",
+              "fill": "#F59E0B14",
+              "stroke": {
+                "fill": "#F59E0B55",
+                "thickness": 1
+              },
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5401",
+                  "x": 10,
+                  "y": 5,
+                  "content": "Edad fuera de 7-10: mostrar advertencia si aplica.",
+                  "fill": "#FCD34D",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "500",
+                  "width": 286,
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5404",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18B8"
+        },
+        {
+          "type": "frame",
+          "id": "frm5427",
+          "name": "",
+          "x": 22,
+          "y": 246,
+          "width": 346,
+          "height": 420,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 24,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5405",
+              "x": 30,
+              "y": 28,
+              "content": "Agregar estudiante",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 24,
+              "fontWeight": "800"
+            },
+            {
+              "type": "text",
+              "id": "txt5406",
+              "x": 30,
+              "y": 74,
+              "content": "Color del avatar",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5407",
+              "x": 30,
+              "y": 96,
+              "width": 26,
+              "height": 26,
+              "fill": "#6366F1",
+              "cornerRadius": 999
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5408",
+              "x": 72,
+              "y": 96,
+              "width": 26,
+              "height": 26,
+              "fill": "#10B981",
+              "cornerRadius": 999
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5409",
+              "x": 114,
+              "y": 96,
+              "width": 26,
+              "height": 26,
+              "fill": "#F59E0B",
+              "cornerRadius": 999
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5410",
+              "x": 156,
+              "y": 96,
+              "width": 26,
+              "height": 26,
+              "fill": "#EC4899",
+              "cornerRadius": 999
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5411",
+              "x": 198,
+              "y": 96,
+              "width": 26,
+              "height": 26,
+              "fill": "#38BDF8",
+              "cornerRadius": 999
+            },
+            {
+              "type": "text",
+              "id": "txt5412",
+              "x": 30,
+              "y": 140,
+              "content": "Nombre completo",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5413",
+              "x": 30,
+              "y": 162,
+              "width": 286,
+              "height": 46,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5414",
+              "x": 46,
+              "y": 178,
+              "content": "Nombre del estudiante",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5415",
+              "x": 30,
+              "y": 224,
+              "content": "Edad (años)",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5416",
+              "x": 30,
+              "y": 246,
+              "width": 286,
+              "height": 46,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "text",
+              "id": "txt5417",
+              "x": 46,
+              "y": 262,
+              "content": "12",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "frm5419",
+              "name": "",
+              "x": 30,
+              "y": 302,
+              "width": 286,
+              "height": 34,
+              "layout": "none",
+              "fill": "#F59E0B14",
+              "stroke": {
+                "fill": "#F59E0B55",
+                "thickness": 1
+              },
+              "cornerRadius": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5418",
+                  "x": 14,
+                  "y": 10,
+                  "content": "Fuera de 7-10, pero permitido.",
+                  "fill": "#FCD34D",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "500",
+                  "width": 220,
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "txt5420",
+              "x": 30,
+              "y": 352,
+              "content": "Límite diario: 30 min",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5421",
+              "x": 30,
+              "y": 374,
+              "width": 286,
+              "height": 10,
+              "fill": "#1A2845",
+              "cornerRadius": 999
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5422",
+              "x": 30,
+              "y": 374,
+              "width": 143,
+              "height": 10,
+              "fill": "#6366F1",
+              "cornerRadius": 999
+            },
+            {
+              "type": "frame",
+              "id": "frm5424",
+              "name": "",
+              "x": 30,
+              "y": 394,
+              "width": 110,
+              "height": 42,
+              "layout": "none",
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5423",
+                  "x": 28,
+                  "y": 13,
+                  "content": "Cancelar",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5426",
+              "name": "",
+              "x": 154,
+              "y": 394,
+              "width": 162,
+              "height": 42,
+              "layout": "none",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "rotation": 135,
+                "colors": [
+                  {
+                    "color": "#6366F1",
+                    "position": 0
+                  },
+                  {
+                    "color": "#4F46E5",
+                    "position": 1
+                  }
+                ]
+              },
+              "cornerRadius": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5425",
+                  "x": 56,
+                  "y": 13,
+                  "content": "Guardar",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wpm11",
+      "name": "WPM-11 MyGroup Modal Delete Mobile",
+      "x": 4500,
+      "y": 4500,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "fill": "#060B18",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "rec5428",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18"
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5429",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 74,
+          "fill": "#09111F",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": {
+              "bottom": 1
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "txt5430",
+          "x": 22,
+          "y": 24,
+          "content": "LogicKids",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5431",
+          "x": 22,
+          "y": 98,
+          "content": "Mi grupo",
+          "fill": "#F1F5F9",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "800"
+        },
+        {
+          "type": "text",
+          "id": "txt5432",
+          "x": 22,
+          "y": 134,
+          "content": "Gestiona estudiantes y sus códigos desde teléfono.",
+          "fill": "#94A3B8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "500",
+          "width": 320,
+          "textGrowth": "fixed-width"
+        },
+        {
+          "type": "frame",
+          "id": "frm5434",
+          "name": "",
+          "x": 22,
+          "y": 184,
+          "width": 170,
+          "height": 46,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5433",
+              "x": 16,
+              "y": 14,
+              "content": "Buscar...",
+              "fill": "#4B5563",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5436",
+          "name": "",
+          "x": 206,
+          "y": 184,
+          "width": 162,
+          "height": 46,
+          "layout": "none",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 135,
+            "colors": [
+              {
+                "color": "#6366F1",
+                "position": 0
+              },
+              {
+                "color": "#4F46E5",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5435",
+              "x": 56,
+              "y": 14,
+              "content": "Agregar",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5445",
+          "name": "",
+          "x": 22,
+          "y": 254,
+          "width": 346,
+          "height": 176,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5437",
+              "x": 18,
+              "y": 18,
+              "width": 38,
+              "height": 38,
+              "fill": "#6366F1",
+              "cornerRadius": 999
+            },
+            {
+              "type": "text",
+              "id": "txt5438",
+              "x": 72,
+              "y": 22,
+              "content": "Valeria Sánchez",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5439",
+              "x": 72,
+              "y": 46,
+              "content": "8 años · límite 30 min",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5440",
+              "x": 18,
+              "y": 82,
+              "content": "Código de acceso",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5441",
+              "x": 18,
+              "y": 102,
+              "width": 310,
+              "height": 40,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 12
+            },
+            {
+              "type": "text",
+              "id": "txt5442",
+              "x": 32,
+              "y": 114,
+              "content": "••••••",
+              "fill": "#818CF8",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "frm5444",
+              "name": "",
+              "x": 18,
+              "y": 148,
+              "width": 310,
+              "height": 22,
+              "layout": "none",
+              "fill": "#F59E0B14",
+              "stroke": {
+                "fill": "#F59E0B55",
+                "thickness": 1
+              },
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5443",
+                  "x": 10,
+                  "y": 5,
+                  "content": "Edad fuera de 7-10: mostrar advertencia si aplica.",
+                  "fill": "#FCD34D",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "500",
+                  "width": 286,
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "frm5454",
+          "name": "",
+          "x": 22,
+          "y": 448,
+          "width": 346,
+          "height": 176,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rec5446",
+              "x": 18,
+              "y": 18,
+              "width": 38,
+              "height": 38,
+              "fill": "#10B981",
+              "cornerRadius": 999
+            },
+            {
+              "type": "text",
+              "id": "txt5447",
+              "x": 72,
+              "y": 22,
+              "content": "Tomás Muñoz",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "txt5448",
+              "x": 72,
+              "y": 46,
+              "content": "8 años · límite 30 min",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5449",
+              "x": 18,
+              "y": 82,
+              "content": "Código de acceso",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "rectangle",
+              "id": "rec5450",
+              "x": 18,
+              "y": 102,
+              "width": 310,
+              "height": 40,
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 12
+            },
+            {
+              "type": "text",
+              "id": "txt5451",
+              "x": 32,
+              "y": 114,
+              "content": "••••••",
+              "fill": "#818CF8",
+              "fontFamily": "Inter",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "frm5453",
+              "name": "",
+              "x": 18,
+              "y": 148,
+              "width": 310,
+              "height": 22,
+              "layout": "none",
+              "fill": "#F59E0B14",
+              "stroke": {
+                "fill": "#F59E0B55",
+                "thickness": 1
+              },
+              "cornerRadius": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5452",
+                  "x": 10,
+                  "y": 5,
+                  "content": "Edad fuera de 7-10: mostrar advertencia si aplica.",
+                  "fill": "#FCD34D",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "500",
+                  "width": 286,
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "rec5455",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "fill": "#060B18B8"
+        },
+        {
+          "type": "frame",
+          "id": "frm5464",
+          "name": "",
+          "x": 32,
+          "y": 304,
+          "width": 326,
+          "height": 220,
+          "layout": "none",
+          "fill": "#0D1526",
+          "stroke": {
+            "fill": "#1F2B46",
+            "thickness": 1
+          },
+          "cornerRadius": 24,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 32,
+            "color": "rgba(0,0,0,0.28)"
+          },
+          "children": [
+            {
+              "type": "text",
+              "id": "txt5456",
+              "x": 142,
+              "y": 22,
+              "content": "⚠️",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 38,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "txt5457",
+              "x": 102,
+              "y": 78,
+              "content": "¿Eliminar a",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 24,
+              "fontWeight": "800",
+              "width": 120,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "text",
+              "id": "txt5458",
+              "x": 108,
+              "y": 108,
+              "content": "Valeria?",
+              "fill": "#F1F5F9",
+              "fontFamily": "Inter",
+              "fontSize": 24,
+              "fontWeight": "800",
+              "width": 108,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "text",
+              "id": "txt5459",
+              "x": 42,
+              "y": 146,
+              "content": "Se conserva el historial, pero ya no aparecerá en tu grupo.",
+              "fill": "#94A3B8",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500",
+              "width": 234,
+              "textGrowth": "fixed-width",
+              "textAlign": "center"
+            },
+            {
+              "type": "frame",
+              "id": "frm5461",
+              "name": "",
+              "x": 26,
+              "y": 168,
+              "width": 124,
+              "height": 42,
+              "layout": "none",
+              "fill": "#131F35",
+              "stroke": {
+                "fill": "#1F2B46",
+                "thickness": 1
+              },
+              "cornerRadius": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5460",
+                  "x": 34,
+                  "y": 13,
+                  "content": "Cancelar",
+                  "fill": "#94A3B8",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "frm5463",
+              "name": "",
+              "x": 176,
+              "y": 168,
+              "width": 124,
+              "height": 42,
+              "layout": "none",
+              "fill": "#7F1D1D",
+              "stroke": {
+                "fill": "#EF4444",
+                "thickness": 1
+              },
+              "cornerRadius": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "txt5462",
+                  "x": 36,
+                  "y": 13,
+                  "content": "Eliminar",
+                  "fill": "#F1F5F9",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

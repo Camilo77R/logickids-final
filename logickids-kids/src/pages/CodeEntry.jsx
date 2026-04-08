@@ -8,7 +8,7 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Gamepad2, ArrowRight } from 'lucide-react';
+import { Gamepad2, ArrowRight, Lock, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../api/axios';
 import { useKids } from '../context/KidsContext';
@@ -16,6 +16,7 @@ import { useKids } from '../context/KidsContext';
 export default function CodeEntry() {
   const [code, setCode] = useState(['', '', '', '', '', '']);
   const [isLoading, setIsLoading] = useState(false);
+  const [sessionBlocked, setSessionBlocked] = useState(false);
   const inputsRef = useRef([]);
   const navigate = useNavigate();
   const { loginChild } = useKids();
@@ -56,13 +57,51 @@ export default function CodeEntry() {
       loginChild(res.data.data.child);
       navigate('/dashboard');
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Código incorrecto. ¡Vuelve a intentarlo!');
-      setCode(['', '', '', '', '', '']);
-      inputsRef.current[0].focus();
+      if (err.response?.status === 403) {
+        setSessionBlocked(true);
+      } else {
+        toast.error(err.response?.data?.message || err.response?.data?.error || 'Código incorrecto. ¡Vuelve a intentarlo!');
+        setCode(['', '', '', '', '', '']);
+        inputsRef.current[0].focus();
+      }
     } finally {
       setIsLoading(false);
     }
   };
+
+  if (sessionBlocked) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.8 }} 
+          animate={{ opacity: 1, scale: 1 }} 
+          className="panel-glass" 
+          style={{ width: '100%', maxWidth: 450, textAlign: 'center', padding: '3rem 2rem' }}
+        >
+          <div style={{
+            width: 80, height: 80, borderRadius: 24, background: '#EF4444', margin: '0 auto 1.5rem',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 32px rgba(239, 68, 68, 0.4)'
+          }}>
+            <Lock size={40} color="white" />
+          </div>
+          <h2 style={{ fontSize: '2.5rem', fontWeight: 900, marginBottom: '1rem', color: 'var(--color-text)', letterSpacing: '-0.02em' }}>
+            Aula Cerrada
+          </h2>
+          <p style={{ fontSize: '1.2rem', marginBottom: '2.5rem', fontWeight: 600, color: 'var(--color-text)', opacity: 0.8 }}>
+            Tu tutor aún no ha iniciado la prueba. ¡Avisa que ya estás listo! 🍎
+          </p>
+          <button 
+            onClick={() => setSessionBlocked(false)} 
+            className="btn-game" 
+            style={{ width: '100%', background: 'rgba(255,255,255,0.1)', color: 'var(--color-text)', border: '2px solid rgba(255,255,255,0.2)' }}
+          >
+            <RefreshCw size={24} strokeWidth={2.5} style={{ marginRight: 12 }} />
+            Volver a intentar
+          </button>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div style={{

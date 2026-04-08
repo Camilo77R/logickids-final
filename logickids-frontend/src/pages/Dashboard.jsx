@@ -10,7 +10,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Users, BarChart3, Clock, Star, TrendingUp,
-  ArrowRight, Plus, Gamepad2, Trophy,
+  ArrowRight, Plus, Gamepad2, Trophy, Brain,
+  Lightbulb, AlertCircle, CheckCircle2, Hand, UsersRound
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
@@ -21,14 +22,19 @@ const AVATAR_COLORS = ['#6366F1', '#10B981', '#F59E0B', '#EF4444', '#A78BFA', '#
 export default function Dashboard() {
   const { user } = useAuth();
   const [children, setChildren] = useState([]);
+  const [alerts, setAlerts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const res = await api.get('/children');
-        setChildren(res.data.data.children || []);
+        const [childrenRes, alertsRes] = await Promise.all([
+          api.get('/children'),
+          api.get('/stats/alerts')
+        ]);
+        setChildren(childrenRes.data.data.children || []);
+        setAlerts(alertsRes.data.data || []);
       } catch {
         // silencioso
       } finally {
@@ -44,7 +50,16 @@ export default function Dashboard() {
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Buenos días' : hour < 18 ? 'Buenas tardes' : 'Buenas noches';
 
-  // Construir stats cards
+  // Se reciben del backend: { id, target_type, target_id, skill_tag, message, severity, child_name, group_name }
+  const getIconForSeverity = (severity) => {
+    switch(severity) {
+      case 'high': return AlertCircle;
+      case 'medium': return Lightbulb;
+      default: return CheckCircle2;
+    }
+  };
+
+  // Construir stats cards - Enfocadas en LÓGICA
   const QUICK_STATS = [
     {
       icon: Users,
@@ -52,31 +67,31 @@ export default function Dashboard() {
       bg: 'var(--color-primary-subtle)',
       label: 'Estudiantes',
       value: totalChildren,
-      sub: 'en tu grupo',
+      sub: 'En tu aula',
     },
     {
-      icon: Star,
-      color: 'var(--color-warning)',
-      bg: 'var(--color-warning-bg)',
-      label: 'Logros totales',
-      value: '—',
-      sub: 'acumulados',
-    },
-    {
-      icon: Clock,
-      color: 'var(--color-success)',
-      bg: 'var(--color-success-bg)',
-      label: 'Tiempo esta semana',
-      value: '—',
-      sub: 'minutos jugados',
+      icon: Brain,
+      color: 'var(--color-accent)',
+      bg: 'var(--accent-bg)',
+      label: 'Alertas Activas',
+      value: alerts.length,
+      sub: 'Atención requerida',
     },
     {
       icon: TrendingUp,
-      color: 'var(--color-info)',
-      bg: 'var(--color-info-bg)',
-      label: 'Precisión promedio',
-      value: '—',
-      sub: 'del grupo',
+      color: 'var(--color-success)',
+      bg: 'var(--color-success-bg)',
+      label: 'Desempeño',
+      value: 'Estable',
+      sub: 'Sin variaciones críticas',
+    },
+    {
+      icon: Lightbulb,
+      color: 'var(--color-warning)',
+      bg: 'var(--color-warning-bg)',
+      label: 'Recomendaciones',
+      value: alerts.filter(a => a.severity === 'medium').length,
+      sub: 'Para potenciar habilidades',
     },
   ];
 
@@ -94,8 +109,11 @@ export default function Dashboard() {
           fontWeight: 800,
           letterSpacing: '-0.02em',
           marginBottom: '0.25rem',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem'
         }}>
-          {greeting}, {firstName} 👋
+          {greeting}, {firstName} <Hand size={28} color="var(--color-primary)" />
         </h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>
           {new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
@@ -143,6 +161,72 @@ export default function Dashboard() {
             </div>
           </motion.div>
         ))}
+      </div>
+
+      {/* ── SECCIÓN DE INSIGHTS (NUEVO FOCO) ─────────────────── */}
+      <div style={{ marginBottom: '2.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+          <div style={{ padding: '0.4rem', borderRadius: 'var(--radius-md)', background: 'var(--color-warning-bg)', color: 'var(--color-warning)' }}>
+            <Lightbulb size={20} />
+          </div>
+          <h3 style={{ fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.01em' }}>
+            Sugerencias Pedagógicas Prioritarias
+          </h3>
+        </div>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(420px, 1fr))', gap: '1.25rem' }}>
+          {isLoading ? (
+             <div className="skeleton" style={{ height: 100, width: '100%', borderRadius: 'var(--radius-lg)' }} />
+          ) : alerts.length === 0 ? (
+            <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', background: 'var(--color-surface-2)', borderRadius: 'var(--radius-lg)' }}>
+              El grupo tiene un perfil impecable y no requiere atenciones prioritarias en este momento. ✨
+            </div>
+          ) : alerts.map((insight, i) => {
+            const IconComp = getIconForSeverity(insight.severity);
+            const targetName = insight.target_type === 'child' ? insight.child_name : insight.group_name;
+            const isHigh = insight.severity === 'high';
+            const isLow = insight.severity === 'low';
+            
+            return (
+               <motion.div
+                key={insight.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2 + (i * 0.1) }}
+                className="card"
+                style={{ 
+                  padding: '1.25rem', 
+                  borderLeft: `4px solid ${isHigh ? 'var(--color-danger)' : isLow ? 'var(--color-success)' : 'var(--color-warning)'}`,
+                  display: 'flex',
+                  gap: '1rem',
+                  alignItems: 'center',
+                  boxShadow: 'var(--shadow)'
+                }}
+              >
+                <div style={{ 
+                  width: 44, height: 44, borderRadius: 'var(--radius-lg)', 
+                  background: isHigh ? 'var(--color-danger-bg)' : isLow ? 'var(--color-success-bg)' : 'var(--color-warning-bg)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                  color: isHigh ? 'var(--color-danger)' : isLow ? 'var(--color-success)' : 'var(--color-warning)'
+                }}>
+                  <IconComp size={22} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-h)' }}>{targetName} {insight.target_type === 'group' && '(Grupo)'}</span>
+                    <span style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', background: 'var(--color-surface-2)', padding: '2px 6px', borderRadius: 4 }}>{insight.skill_tag || 'General'}</span>
+                  </div>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                    {insight.message}
+                  </p>
+                </div>
+                <Link to={insight.target_type === 'child' ? `/grupo/${insight.target_id}` : '/estadisticas'} className="btn btn-ghost btn-sm" style={{ padding: '0.5rem' }}>
+                  <ArrowRight size={18} />
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
 
       {/* ── Panel principal: Niños + Acciones ──────────────── */}
@@ -195,7 +279,9 @@ export default function Dashboard() {
                 textAlign: 'center',
                 color: 'var(--text-muted)',
               }}>
-                <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>👥</div>
+                <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}>
+                  <UsersRound size={48} color="var(--color-primary)" opacity={0.5} />
+                </div>
                 <p style={{ fontWeight: 600, marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
                   Aún no tienes estudiantes
                 </p>
@@ -305,7 +391,9 @@ export default function Dashboard() {
               border: '1px solid rgba(99,102,241,0.2)',
             }}
           >
-            <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>🎮</div>
+            <div style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center' }}>
+              <Gamepad2 size={24} color="var(--color-primary)" />
+            </div>
             <h4 style={{ fontWeight: 700, fontSize: 'var(--text-sm)', marginBottom: '0.4rem' }}>
               LogicKids App
             </h4>

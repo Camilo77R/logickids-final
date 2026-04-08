@@ -1,20 +1,10 @@
-# Raíz del Proyecto LogicKids
-
-# Dependencias (Evita subir accidentalmente node_modules de cualquier carpeta)
-**/node_modules/
-
-# Variables de entorno globales
-**/.env
-**/.env.local
-
-# Logs y archivos temporales
+node_modules/
+.env
+.env.local
+dist/
+build/
 *.log
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/
-
-# Builds y dist
-dist/
-build/
-.cache/
+*.xlsx
+*.py

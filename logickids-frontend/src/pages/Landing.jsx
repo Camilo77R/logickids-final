@@ -19,6 +19,7 @@ import {
   Zap,
   BookOpen,
   Trophy,
+  Rocket
 } from 'lucide-react';
 import LogicKidsLogo from '../components/LogicKidsLogo';
 
@@ -28,15 +29,15 @@ const FEATURES = [
     icon: Brain,
     color: '#6366F1',
     bg: 'rgba(99,102,241,0.1)',
-    title: 'Pensamiento computacional',
-    desc: 'Desarrolla habilidades de clasificación, secuencias y lógica booleana a través del juego.',
+    title: 'Evaluación Interactiva',
+    desc: 'Mide con precisión competencias de clasificación, razonamiento espacial y secuencias mediante retos dentro del juego.',
   },
   {
     icon: BarChart3,
     color: '#10B981',
     bg: 'rgba(16,185,129,0.1)',
-    title: 'Estadísticas en tiempo real',
-    desc: 'Visualiza el progreso de cada niño con gráficas detalladas y recomendaciones personalizadas.',
+    title: 'Detección y Alertas Tempranas',
+    desc: 'El sistema procesa cada acierto y error para ordenar a tus estudiantes en un semáforo de prioridad (Alta/Media/Baja).',
   },
   {
     icon: Users,
@@ -49,22 +50,22 @@ const FEATURES = [
     icon: Shield,
     color: '#F59E0B',
     bg: 'rgba(245,158,11,0.1)',
-    title: 'Control parental',
-    desc: 'Configura límites de tiempo diarios y revisa la actividad de cada niño.',
+    title: 'Control Estricto de Sesión',
+    desc: 'Modelo de aula cerrada. La evaluación de la etapa no inicia a menos que el tutor presione "Habilitar Acceso".',
   },
   {
     icon: Trophy,
     color: '#EF4444',
     bg: 'rgba(239,68,68,0.1)',
-    title: 'Sistema de logros',
-    desc: 'Motiva a los niños con insignias y recompensas al superar retos cognitivos.',
+    title: 'Atenuación de Fatiga',
+    desc: 'Mecanismos de gamificación (estrellas) que mantienen bajo el estrés del infante durante las pruebas.',
   },
   {
     icon: BookOpen,
     color: '#38BDF8',
     bg: 'rgba(56,189,248,0.1)',
-    title: 'Recomendaciones pedagógicas',
-    desc: 'Recibe sugerencias específicas para reforzar las habilidades de cada estudiante.',
+    title: 'Recomendaciones Accionables',
+    desc: 'Genera sugerencias pedagógicas automáticas para aplicar tanto dentro de la app (minijuegos) como en el mundo físico.',
   },
 ];
 
@@ -196,13 +197,13 @@ export default function Landing() {
               marginBottom: '1.5rem',
             }}
           >
-            Aprende lógica{' '}
+            Transforma el juego en{' '}
             <span style={{
               background: 'linear-gradient(135deg, var(--color-primary-light), var(--color-secondary))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}>
-              jugando
+              evidencia cognitiva
             </span>
           </motion.h1>
 
@@ -220,8 +221,7 @@ export default function Landing() {
               margin: '0 auto 2.5rem',
             }}
           >
-            Plataforma educativa para desarrollar el pensamiento computacional
-            en niños de 7 a 10 años mediante minijuegos adaptativos.
+            La plataforma interactiva que evalúa y potencia el talento lógico de los niños en tiempo real, midiendo sus capacidades en un entorno de aulas seguras.
           </motion.p>
 
           {/* CTAs */}
@@ -374,7 +374,9 @@ export default function Landing() {
             borderRadius: 'var(--radius-2xl)',
           }}
         >
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🚀</div>
+          <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}>
+            <Rocket size={48} color="rgba(99,102,241,0.8)" />
+          </div>
           <h2 style={{
             fontSize: 'clamp(1.5rem, 3vw, 2rem)',
             fontWeight: 800,
@@ -384,10 +386,10 @@ export default function Landing() {
             ¿Eres tutor o padre de familia?
           </h2>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', lineHeight: 1.6 }}>
-            Crea tu cuenta gratis y empieza a gestionar el aprendizaje de tus niños hoy mismo.
+            Accede al instrumento de diagnóstico computacional y abre aulas para iniciar las recolecciones de campo.
           </p>
           <Link to="/register" className="btn btn-primary btn-lg">
-            Crear mi cuenta
+            Crear cuenta Institucional
             <ArrowRight size={18} />
           </Link>
         </motion.div>

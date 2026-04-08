@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Gamepad2, ArrowRight } from 'lucide-react';
+import { Gamepad2, ArrowRight, Lock, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../api/axios';
 import { useKids } from '../../context/KidsContext';
@@ -13,6 +13,7 @@ export default function CodeEntry() {
   const inputsRef = useRef([]);
   const navigate = useNavigate();
   const { loginChild } = useKids();
+  const [waiting, setWaiting] = useState(false);
 
   const handleChange = (e, idx) => {
     const value = e.target.value.toUpperCase();
@@ -49,13 +50,33 @@ export default function CodeEntry() {
       loginChild(res.data.data.child);
       navigate('/jugar/dashboard');
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Código incorrecto. ¡Vuelve a intentarlo!');
-      setCode(['', '', '', '', '', '']);
-      inputsRef.current[0].focus();
+      if (err.response?.status === 403) {
+        setWaiting(true);
+      } else {
+        toast.error(err.response?.data?.error || 'Código incorrecto');
+        setCode(['', '', '', '', '', '']);
+        inputsRef.current[0].focus();
+      }
     } finally {
       setIsLoading(false);
     }
   };
+
+  if (waiting) {
+    return (
+      <div className="kids-theme waiting-screen">
+        <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="kids-panel-glass">
+          <Lock size={60} color="#F59E0B" style={{ marginBottom: '1rem' }} />
+          <h2 style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'}}>
+             ¡Espera un momento! 
+          </h2>
+          <p>Tu docente aún no ha abierto el aula. Por favor espera a que te dé acceso.</p>
+          <div className="status-badge"><Loader2 className="spinning" size={16} /> Esperando...</div>
+          <button onClick={() => setWaiting(false)} className="kids-btn-game" style={{ marginTop: '2rem' }}>Reintentar</button>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div className="kids-theme" style={{

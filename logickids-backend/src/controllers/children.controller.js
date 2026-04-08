@@ -17,6 +17,7 @@ import {
   deleteChild,
   getChildCode,
   findChildByCode,
+  toggleChildSession,
 } from '../services/children.service.js';
 
 /**
@@ -127,6 +128,27 @@ export const childLogin = async (req, res, next) => {
     res.json({
       success: true,
       message: `¡Hola ${child.name}! 👋`,
+      data: { child },
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * POST /api/children/:id/session
+ * Abre o cierra la sesión de un niño (supervisión del tutor).
+ */
+export const updateSessionStatus = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { active } = req.body; // boolean
+
+    const child = await toggleChildSession(id, req.user.id, active);
+
+    res.json({
+      success: true,
+      message: active ? 'Sesión abierta. ¡El niño ya puede jugar!' : 'Sesión cerrada.',
       data: { child },
     });
   } catch (err) {

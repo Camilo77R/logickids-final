@@ -70,8 +70,8 @@ app.use((_req, res) => {
 app.use(errorHandler);
 
 // ── Arrancar servidor ─────────────────────────────────────────
-app.listen(env.PORT, () => {
-  console.log(`\n✅  LogicKids API lista en http://localhost:${env.PORT}`);
+app.listen(env.PORT, '0.0.0.0', () => {
+  console.log(`\n✅  LogicKids API lista en http://127.0.0.1:${env.PORT}`);
   console.log(`    Entorno  : ${env.NODE_ENV}`);
   console.log(`    CORS     : ${env.CORS_ORIGIN}\n`);
 });
