@@ -1,83 +1,83 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Home, Star, Lock } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { Home, Trophy, Rocket, Lock } from 'lucide-react';
+import { useKids } from '../../hooks/useKids';
 
-const DEMO_ACHIEVEMENTS = [
-  { id: 'first_win', icon: '🏆', title: 'Primera Victoria', unlocked: true },
-  { id: 'combo_5', icon: '🔥', title: 'Racha Perfecta', unlocked: true },
-  { id: 'fast_solver', icon: '⚡', title: 'Rápido como un Rayo', unlocked: true },
-  { id: 'explorer', icon: '🗺️', title: 'Explorador Curioso', unlocked: false },
-  { id: 'memory_master', icon: '🧠', title: 'Cerebro de Elefante', unlocked: false },
-  { id: 'logic_king', icon: '👑', title: 'Rey de la Lógica', unlocked: false },
+const MILESTONES = [
+  { id: 'launch', label: 'Despegue', threshold: 1, icon: Rocket },
+  { id: 'explorer', label: 'Explorador', threshold: 10, icon: Trophy },
+  { id: 'captain', label: 'Capitán', threshold: 25, icon: Trophy },
 ];
 
 export default function Achievements() {
-  const handleBadgeClick = (ach) => {
-    if (ach.unlocked) {
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.8 },
-        colors: ['#F59E0B', '#FCD34D']
-      });
-    }
-  };
+  const { child } = useKids();
+  const starsTotal = child?.stars_total ?? 0;
 
   return (
-    <div style={{ padding: '1rem', minHeight: '100vh' }}>
-      
-      {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-        <Link to="/jugar/dashboard" className="kids-btn-glass" style={{ padding: '0.5rem 1rem' }}>
+    <div className="kids-dashboard-shell">
+      <div className="kids-dashboard-topbar">
+        <Link to="/jugar/dashboard" className="kids-btn-glass" style={{ padding: '0.75rem 1rem' }}>
           <Home size={20} /> Volver
         </Link>
-        <div className="kids-btn-glass" style={{ background: 'var(--kids-alert)', pointerEvents: 'none', padding: '0.5rem 1rem' }}>
-          <Star size={20} fill="white" /> Mis Logros
+        <div className="kids-btn-glass" style={{ background: 'rgba(245, 158, 11, 0.22)', pointerEvents: 'none', padding: '0.75rem 1rem' }}>
+          <Trophy size={20} /> Mis logros
         </div>
       </div>
 
-       <motion.h2 
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          style={{ fontSize: '3rem', fontWeight: 900, textShadow: '0 4px 12px rgba(0,0,0,0.3)', marginBottom: '3rem', textAlign: 'center' }}
-        >
-          ¡Mira lo que has ganado! 🌟
-        </motion.h2>
+      <section className="kids-panel-glass kids-welcome-panel">
+        <p className="kids-panel-eyebrow">Progreso real</p>
+        <h1 className="kids-panel-title">Tus estrellas cuentan la historia</h1>
+        <p className="kids-hero-subtitle" style={{ maxWidth: 'unset', marginTop: '0.75rem' }}>
+          Aquí no inventamos medallas falsas. Este panel usa tu progreso real para mostrar cómo vas creciendo.
+        </p>
 
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', 
-        gap: '2rem',
-        maxWidth: 800,
-        margin: '0 auto' 
-      }}>
-        {DEMO_ACHIEVEMENTS.map((ach, i) => (
-          <motion.div 
-            key={ach.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}
-          >
-            <div 
-              className={`achievement-badge ${ach.unlocked ? 'unlocked' : 'locked'}`}
-              onClick={() => handleBadgeClick(ach)}
-              style={{ cursor: ach.unlocked ? 'pointer' : 'default' }}
+        <div className="kids-dashboard-stats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginTop: '1.5rem' }}>
+          <article className="kids-panel-glass kids-stat-card tone-gold">
+            <div className="kids-stat-icon">
+              <Trophy size={22} />
+            </div>
+            <p className="kids-stat-label">Estrellas acumuladas</p>
+            <strong className="kids-stat-value">{starsTotal}</strong>
+          </article>
+
+          <article className="kids-panel-glass kids-stat-card tone-blue">
+            <div className="kids-stat-icon">
+              <Rocket size={22} />
+            </div>
+            <p className="kids-stat-label">Meta siguiente</p>
+            <strong className="kids-stat-value">
+              {MILESTONES.find((milestone) => starsTotal < milestone.threshold)?.threshold ?? 'Completada'}
+            </strong>
+          </article>
+        </div>
+      </section>
+
+      <section className="kids-milestones-grid">
+        {MILESTONES.map((milestone, index) => {
+          const Icon = milestone.icon;
+          const unlocked = starsTotal >= milestone.threshold;
+
+          return (
+            <Motion.article
+              key={milestone.id}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.08 }}
+              className={`kids-panel-glass kids-milestone-card ${unlocked ? 'is-unlocked' : 'is-locked'}`}
             >
-               {ach.icon}
-               {!ach.unlocked && (
-                 <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Lock size={32} color="white" />
-                 </div>
-               )}
-            </div>
-            <div style={{ textAlign: 'center', fontWeight: ach.unlocked ? 800 : 600, fontSize: '1.1rem', color: ach.unlocked ? 'white' : 'rgba(255,255,255,0.6)' }}>
-              {ach.title}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+              <div className="kids-milestone-icon">
+                {unlocked ? <Icon size={28} /> : <Lock size={28} />}
+              </div>
+              <h2 className="kids-panel-title" style={{ fontSize: '1.4rem' }}>{milestone.label}</h2>
+              <p className="kids-play-card-copy" style={{ marginTop: '0.5rem' }}>
+                {unlocked
+                  ? `Ya alcanzaste esta meta con ${starsTotal} estrellas.`
+                  : `Te faltan ${milestone.threshold - starsTotal} estrellas para desbloquearla.`}
+              </p>
+            </Motion.article>
+          );
+        })}
+      </section>
     </div>
   );
 }

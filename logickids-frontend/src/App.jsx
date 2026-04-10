@@ -5,8 +5,9 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { KidsProvider } from './context/KidsContext';
+import { useAuth } from './hooks/useAuth';
 
 // Layouts
 import AppLayout from './components/layout/AppLayout';

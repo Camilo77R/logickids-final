@@ -9,8 +9,9 @@
  *   v_child_skill_stats  — Rendimiento por habilidad/skill_tag
  *   v_child_weekly_progress — Progreso semanal para gráficos
  *
- * Estos servicios NO hacen cálculos: la DB ya los hizo.
- * Solo formatean y agregan contexto para el frontend.
+ * Estos servicios NO hacen cálculos de negocio: la DB ya los hizo.
+ * El backend solo traduce el shape de las vistas al contrato HTTP
+ * que ya consume el frontend.
  */
 
 import { supabase } from '../config/supabase.js';
@@ -59,9 +60,12 @@ export const getChildStats = async (childId, userId) => {
   if (skillError) throw skillError;
 
   // ── Progreso semanal (últimas 8 semanas) ──────────────────
+  // La DB oficial expone `weekly_accuracy_pct` y `avg_max_combo`.
+  // Aquí no recalculamos nada: solo renombramos `weekly_accuracy_pct`
+  // a `accuracy_pct` para no romper el contrato que ya consume la UI.
   const { data: weeklyProgress, error: weeklyError } = await supabase
     .from('v_child_weekly_progress')
-    .select('week_start, sessions_count, accuracy_pct, total_minutes')
+    .select('week_start, sessions_count, weekly_accuracy_pct, avg_max_combo')
     .eq('child_id', childId)
     .order('week_start', { ascending: false })
     .limit(8);
@@ -106,7 +110,15 @@ export const getChildStats = async (childId, userId) => {
       total_stars: 0,
     },
     skills: skillStats || [],
-    weekly_progress: (weeklyProgress || []).reverse(), // Cronológico para gráficos
+    weekly_progress: (weeklyProgress || [])
+      .map((week) => ({
+        week_start: week.week_start,
+        sessions_count: week.sessions_count,
+        accuracy_pct: Number(week.weekly_accuracy_pct) || 0,
+        avg_max_combo: Number(week.avg_max_combo) || 0,
+        total_minutes: 0,
+      }))
+      .reverse(), // Cronológico para gráficos
     achievements: achievements || [],
     today_minutes: todayLog?.minutes_played || 0,
     recommendations,

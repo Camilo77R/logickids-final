@@ -7,7 +7,7 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
 } from 'recharts';
@@ -15,13 +15,12 @@ import {
   TrendingUp, Users, Target, BookOpen, Star, Trophy, ArrowRight
 } from 'lucide-react';
 import api from '../api/axios';
-import { useAuth } from '../context/AuthContext';
+import { getApiErrorMessage } from '../utils/apiError';
 
 // Colores consistentes para gráfica
 const CHART_COLOR = '#8B5CF6';
 
 export default function GroupStats() {
-  const { user } = useAuth();
   const [stats, setStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -39,7 +38,7 @@ export default function GroupStats() {
         const resStats = await api.get(`/stats/group/${defaultGroup.id}`);
         setStats(resStats.data.data);
       } catch (err) {
-        setError(err.response?.data?.error || err.message || 'Error al cargar estadísticas grupales');
+        setError(getApiErrorMessage(err, 'Error al cargar estadísticas grupales'));
       } finally {
         setIsLoading(false);
       }
@@ -95,7 +94,7 @@ export default function GroupStats() {
           { icon: Target, label: 'Precisión Promedio', value: `${summary.avg_accuracy_pct}%`, color: 'var(--color-success)' },
           { icon: TrendingUp, label: 'Minutos Jugados', value: summary.total_minutes_played, color: 'var(--color-warning)' },
         ].map((s, i) => (
-           <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem' }}>
+           <Motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: `${s.color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <s.icon size={24} color={s.color} />
             </div>
@@ -103,12 +102,12 @@ export default function GroupStats() {
               <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{s.label}</div>
               <div style={{ fontSize: '1.75rem', fontWeight: 800 }}>{s.value}</div>
             </div>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '1.5rem', alignItems: 'start' }}>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card">
+        <Motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card">
            <h3 style={{ fontWeight: 700, fontSize: 'var(--text-sm)', marginBottom: '1.5rem', color: 'var(--text-secondary)' }}>
             🧠 Precisión Promedio por Habilidad
           </h3>
@@ -131,10 +130,10 @@ export default function GroupStats() {
               </BarChart>
             </ResponsiveContainer>
           )}
-        </motion.div>
+        </Motion.div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }} className="card" style={{ padding: '1.5rem' }}>
+          <Motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }} className="card" style={{ padding: '1.5rem' }}>
             <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, fontSize: 'var(--text-sm)', marginBottom: '1rem' }}>
               <Trophy size={16} color="var(--color-warning)" /> Top 3 Estudiantes
             </h3>
@@ -155,9 +154,9 @@ export default function GroupStats() {
                 ))}
                </div>
             )}
-          </motion.div>
+          </Motion.div>
 
-           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }} className="card" style={{ padding: '1.5rem', background: 'var(--color-surface-2)', border: '1px solid var(--color-primary-subtle)' }}>
+           <Motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }} className="card" style={{ padding: '1.5rem', background: 'var(--color-surface-2)', border: '1px solid var(--color-primary-subtle)' }}>
              <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, fontSize: 'var(--text-sm)', marginBottom: '1rem', color: 'var(--color-primary-light)' }}>
               <BookOpen size={16} /> Recomendación Grupal
             </h3>
@@ -168,7 +167,7 @@ export default function GroupStats() {
              ) : (
                <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>Sigan jugando para obtener recomendaciones grupales.</p>
              )}
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
     </div>

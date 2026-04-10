@@ -41,6 +41,9 @@ const generateToken = (user) =>
  * Registra un nuevo tutor o padre.
  * También crea su grupo por defecto (grupo inicial del MVP).
  *
+ * La tabla `users` sí acepta `admin` porque ese rol existe en el dominio,
+ * pero no se expone en el registro público.
+ *
  * @param {{ full_name, email, password, role, institution }} data
  * @returns {{ user, token }}
  * @throws Error si el email ya está en uso
@@ -81,6 +84,7 @@ export const registerUser = async (data) => {
 
   // ── 4. Crear grupo por defecto ────────────────────────────
   // Para tutores: "Mi grupo" | Para padres: "Mis hijos"
+  // No contemplamos `admin` aquí porque no entra por este flujo público.
   const defaultGroupName = role === 'tutor' ? 'Mi grupo' : 'Mis hijos';
 
   const { error: groupError } = await supabase

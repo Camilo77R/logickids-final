@@ -1,68 +1,122 @@
-# 🚀 LogicKids — Documentación Oficial y Convenciones de Arquitectura
+# LogicKids — Fuente Oficial del Proyecto
 
-**Este documento es la fuente de verdad (Single Source of Truth) para el desarrollo del proyecto de grado "LogicKids".** Aplica estricta y obligatoriamente para los 5 integrantes del equipo.
+Este documento es la puerta de entrada oficial para entender LogicKids sin perderse.
+No intenta meter todo en un solo bloque: ahora funciona como índice y fuente de verdad
+hacia guías más pequeñas, más claras y más útiles para seniors y novatos.
 
----
+## 1. Qué es LogicKids
 
-## 🏛️ 1. Arquitectura del Sistema (Micro-Monolito Escalable)
+LogicKids es una plataforma educativa con dos experiencias separadas pero conectadas:
 
-LogicKids abandona la arquitectura simple por una estructura orientada a eventos para sistemas educativos, combinando:
+- Portal del tutor: administra estudiantes, abre/cierra aulas, consulta estadísticas y gestiona su cuenta.
+- Portal del niño: entra con código, ve su dashboard y solo puede jugar cuando el tutor abre el aula.
 
-*   **Backend Híbrido (Express + Supabase):** No usamos Supabase solo como BaaS (Backend-as-a-Service). Toda la capa de seguridad, autenticación, firmas JWT personalizadas y reglas de negocio viajan a través de nuestro servidor Node.js/Express (`logickids-backend`).
-*   **Base de Datos Reactiva (PostgreSQL):** La asignación de códigos de los niños se realiza de forma **automática en el servidor SQL usando Triggers y Functions** (ej. la inyección de la semilla criptográfica `access_code`). Esto impide que el Frontend interfiera o corrompa los códigos de seguridad infantil.
-*   **Frontend Unificado (Vite + React):** La app del Tutor y el Motor visual de Niños coexisten en el mismo puerto (`5173`) bajo el mismo Router, dividiéndose únicamente por layouts lógicos (`AppLayout` vs `KidsLayout`) y un Scoping estricto de CSS puro.
+La regla principal del producto es esta:
 
----
+> autenticarse no siempre significa poder ejecutar una acción.
 
-## 🏗️ 2. Convenciones de la API (El Contrato Oficial)
+Ejemplo real:
 
-Todos los desarrolladores de Backend deben respetar este contrato para evitar que el equipo de Frontend sufra bloqueos o inestabilidades ("White Screen of Death").
+- El tutor puede autenticarse con JWT y entrar a sus rutas privadas.
+- El niño puede autenticarse con `access_code` y entrar a su dashboard.
+- El niño solo puede jugar si `is_session_active === true`.
 
-### Respuesta de Éxito (`HTTP 200 / 201`)
+## 2. Arquitectura real del sistema
+
+- Backend: `logickids-backend`
+  Usa Express como capa de seguridad, validación, contratos HTTP y reglas de negocio.
+- Base de datos: PostgreSQL vía Supabase
+  La base de datos es la fuente oficial de verdad para tablas, relaciones, views,
+  triggers y reglas persistentes. El backend no debe duplicar esas reglas.
+- Frontend unificado: `logickids-frontend`
+  Comparte router para tutor y niño, pero separa layouts y contexto.
+
+Flujo principal del backend:
+
+`route -> controller -> service -> DB`
+
+Analogía:
+La ruta es la recepcionista, el controller toma el pedido, el service hace el trabajo y la base de datos guarda la verdad.
+
+Regla de autoridad:
+La DB manda en el dato persistente. El backend manda en seguridad, permisos y contrato HTTP.
+
+## 3. Reglas duras del proyecto
+
+### Contrato HTTP
+
+Éxito:
+
 ```json
 {
   "success": true,
-  "data": { "entidad": "valor" },
-  "message": "Operación completada"
+  "data": {},
+  "message": "Opcional"
 }
 ```
 
-### Respuesta de Error (`HTTP 400 / 401 / 409 / 500`)
+Error:
+
 ```json
 {
   "success": false,
-  "message": "Mensaje claro del error asimilable por el usuario",
-  "details": ["Detalles técnicos (Opcional, usado en validaciones Zod)"]
+  "message": "Mensaje claro",
+  "details": []
 }
 ```
-*Note: El manejador de errores global de Express (`src/middlewares/errorHandler.js`) se encarga automáticamente de esto. **No envíes respuestas JSON manuales** en caso de error, simplemente haz `throw new Error(...)` o usa validaciones `Zod`.*
 
----
+Regla:
+No usar `error` como campo de respuesta. El contrato oficial de error usa `message`.
 
-## 🔐 3. Seguridad y Estados
+### Seguridad
 
-*   **Autenticación**: Se usa JWT nativo, emitido por el backend interno. El portal de adulto inyecta el token en las cabeceras (`Authorization: Bearer <token>`) a través del Wrapper `axios.interceptors`.
-*   **App de Niños**: Los niños NO usan contraseña convencional. Usan un *Magic Code* (código de 6 dígitos) que inicia una sesión encriptada sin colisionar con el estado global (Contexto de `KidsContext` en paralelo a `AuthContext`).
+- Tutor: JWT en `Authorization: Bearer <token>`.
+- Niño: `access_code` como credencial de entrada.
+- Juego del niño: depende de `is_session_active`.
+- Ownership: un tutor nunca puede operar niños ajenos.
+- No exponer detalles internos de errores al cliente.
 
----
+### Frontend
 
-## 👥 4. Metodología de Trabajo para 5 Personas
+- Todo lo infantil vive en `src/pages/kids/` o módulos relacionados.
+- El layout del tutor no se mezcla con `kids.css`.
+- El portal del tutor no se rediseña aquí salvo ajustes técnicos internos.
 
-El principal riesgo en un equipo de 5 personas es "pisarse el código" o sobreescribir funcionalidades. 
+## 4. Guías oficiales
 
-1.  **Strict Feature Branching:** Todo trabajo inicia desde `develop` en su propia rama `feature/<nombre-componente-o-modulo>`. **Nadie hace commits a `main`.**
-2.  **Pull Requests Obligatorios:** Para hacer merge a `develop`, al menos otro compañero de área debe aprobar el código.
-3.  **Frontend-Backend Mocking:** Si el endpoint del backend aún no está listo, el desarrollador Frontend **debe hardcodear** (mockear) la llamada usando `axios` simulado y seguir trabajando. *Nunca se usa la frase "estoy esperando al backend"*.
-4.  **No Múltiples Servidores en Local:** Ejecuten siempre `start-all.bat` para iniciar. Si ven errores `EADDRINUSE`, la regla es limpiar sus consolas y purgar los puertos con `taskkill /F /IM node.exe`.
+Las guías oficiales viven en `docs/manual/`:
 
----
+1. [Arquitectura y estándares base](./docs/manual/README.md)
+2. [Seguridad y autenticación](./docs/manual/01-seguridad-y-autenticacion.md)
+3. [Rutas protegidas y permisos](./docs/manual/02-rutas-y-permisos.md)
+4. [Flujos frontend tutor y niño](./docs/manual/03-flujos-frontend.md)
+5. [Matriz de fallas y deuda técnica](./docs/manual/04-matriz-de-fallas.md)
+6. [Clean code y contribución para novatos](./docs/manual/05-clean-code-y-contribucion.md)
 
-## 🎨 5. Diseño y "Anti-Genericidad"
+## 5. Cómo leer esta documentación
 
-LogicKids **no** es un CRUD básico, es una plataforma gamificada de alto impacto. 
+Si usted es nuevo:
 
-*   **Logos y SVG's Customizados:** Se ha integrado el componente `<LogicKidsLogo />` dibujado en SVG puro para escapar del estilo genérico "Bootstrap/Template".
-*   **Layout Infantil Aislado:** Cualquier código de la experiencia de los niños debe estar en `src/pages/kids/`.
-*   **CSS Limpio:** Todo uso del `.kids-theme` o variables `--kids-accent` está prohibido en componentes del Tutor.
+1. Lea este archivo.
+2. Lea `docs/manual/README.md`.
+3. Luego siga seguridad, rutas y frontend en ese orden.
 
-*Documento firmado por el equipo principal de desarrollo. Validado para Grado 2024.*
+Si usted ya conoce el proyecto:
+
+1. Revise la matriz de fallas.
+2. Confirme contratos, permisos y deuda activa antes de tocar código.
+
+## 6. Definición práctica de solidez
+
+En LogicKids, “que funciona” no basta.
+Consideramos sólido un cambio cuando cumple estas cuatro cosas:
+
+- Respeta el contrato HTTP oficial.
+- Respeta permisos y ownership.
+- No inventa datos que la base no soporta.
+- Queda documentado con lenguaje entendible.
+
+## 7. Regla final
+
+Si una decisión contradice este documento y las guías enlazadas, no se improvisa.
+Primero se corrige la documentación o se actualiza la implementación con criterio de equipo.

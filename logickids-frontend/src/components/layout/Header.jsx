@@ -8,9 +8,11 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Bell, X, Check, CheckCheck } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
+import toast from 'react-hot-toast';
+import { getApiErrorMessage } from '../../utils/apiError';
 
 // Mapa de rutas → títulos de página
 const PAGE_TITLES = {
@@ -47,8 +49,8 @@ export default function Header() {
       const res = await api.get('/notifications');
       setNotifications(res.data.data.notifications || []);
       setUnreadCount(res.data.data.unread_count || 0);
-    } catch {
-      // Silencioso — las notificaciones no son críticas
+    } catch (err) {
+      console.error('No se pudieron cargar las notificaciones:', err);
     } finally {
       setLoadingNotifs(false);
     }
@@ -70,8 +72,8 @@ export default function Header() {
         prev.map((n) => (n.id === id ? { ...n, is_read: true } : n))
       );
       setUnreadCount((c) => Math.max(0, c - 1));
-    } catch {
-      // silencioso
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'No se pudo marcar la notificación como leída.'));
     }
   };
 
@@ -81,8 +83,8 @@ export default function Header() {
       await api.patch('/notifications/read-all');
       setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
       setUnreadCount(0);
-    } catch {
-      // silencioso
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'No se pudieron marcar todas las notificaciones.'));
     }
   };
 
@@ -180,7 +182,7 @@ export default function Header() {
                 style={{ position: 'fixed', inset: 0, zIndex: 99 }}
                 onClick={() => setShowNotifs(false)}
               />
-              <motion.div
+              <Motion.div
                 key="notif-panel"
                 initial={{ opacity: 0, y: -8, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -290,7 +292,7 @@ export default function Header() {
                     ))
                   )}
                 </div>
-              </motion.div>
+              </Motion.div>
             </>
           )}
         </AnimatePresence>

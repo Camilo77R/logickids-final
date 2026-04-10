@@ -8,6 +8,7 @@ import {
   createChildSchema,
   updateChildSchema,
   childLoginSchema,
+  childProfileUpdateSchema,
 } from '../schemas/children.schema.js';
 
 import {
@@ -18,7 +19,10 @@ import {
   getChildCode,
   findChildByCode,
   toggleChildSession,
+  updateChildAvatarByCode,
+  toggleAllChildrenSessions,
 } from '../services/children.service.js';
+import { assertBooleanField } from '../utils/validation.js';
 
 /**
  * GET /api/children
@@ -124,10 +128,32 @@ export const childLogin = async (req, res, next) => {
   try {
     const { access_code } = childLoginSchema.parse(req.body);
     const child = await findChildByCode(access_code);
+    const classroomMessage = child.is_session_active
+      ? `¡Hola ${child.name}! El aula está abierta y ya puedes jugar.`
+      : `¡Hola ${child.name}! Ya entraste a tu dashboard, pero debes esperar a que tu tutor abra el aula.`;
 
     res.json({
       success: true,
-      message: `¡Hola ${child.name}! 👋`,
+      message: classroomMessage,
+      data: { child },
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * PATCH /api/children/profile
+ * Actualiza una personalización simple del niño usando su access_code.
+ */
+export const updateChildProfile = async (req, res, next) => {
+  try {
+    const { access_code, avatar_color } = childProfileUpdateSchema.parse(req.body);
+    const child = await updateChildAvatarByCode(access_code, avatar_color);
+
+    res.json({
+      success: true,
+      message: 'Color del avatar actualizado',
       data: { child },
     });
   } catch (err) {
@@ -143,6 +169,7 @@ export const updateSessionStatus = async (req, res, next) => {
   try {
     const { id } = req.params;
     const { active } = req.body; // boolean
+    assertBooleanField(active, 'active');
 
     const child = await toggleChildSession(id, req.user.id, active);
 
@@ -150,6 +177,29 @@ export const updateSessionStatus = async (req, res, next) => {
       success: true,
       message: active ? 'Sesión abierta. ¡El niño ya puede jugar!' : 'Sesión cerrada.',
       data: { child },
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * POST /api/children/session/bulk
+ * Abre o cierra la sesión de todos los niños del tutor autenticado.
+ */
+export const updateAllSessionsStatus = async (req, res, next) => {
+  try {
+    const { active } = req.body;
+    assertBooleanField(active, 'active');
+
+    const result = await toggleAllChildrenSessions(req.user.id, active);
+
+    res.json({
+      success: true,
+      message: active
+        ? 'Sesiones abiertas para todo el grupo'
+        : 'Sesiones cerradas para todo el grupo',
+      data: result,
     });
   } catch (err) {
     next(err);

@@ -82,3 +82,16 @@ export const childLoginSchema = z.object({
     .toUpperCase()
     .trim(),
 });
+
+// ── Actualización pública simple del niño (perfil en app kids) ────────────
+export const childProfileUpdateSchema = z.object({
+  access_code: z
+    .string()
+    .length(6, 'El código debe tener exactamente 6 caracteres')
+    .toUpperCase()
+    .trim(),
+
+  avatar_color: z
+    .string()
+    .regex(/^#[0-9A-Fa-f]{6}$/, 'El color del avatar debe ser un hex válido (ej: #3B82F6)'),
+});

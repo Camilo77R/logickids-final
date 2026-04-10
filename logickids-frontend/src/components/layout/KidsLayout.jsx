@@ -1,5 +1,5 @@
 import { Outlet, Navigate } from 'react-router-dom';
-import { useKids } from '../../context/KidsContext';
+import { useKids } from '../../hooks/useKids';
 import '../../styles/kids.css'; // Importamos el CSS scopeado de niños
 
 export default function KidsLayout() {

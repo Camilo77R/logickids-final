@@ -8,7 +8,7 @@
  * Código Limpio y comentado para programadores junior.
  */
 
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useCallback, useState, useEffect } from 'react';
 import api from '../api/axios';
 
 // 1. Iniciamos el contexto vacío
@@ -27,23 +27,40 @@ export const KidsProvider = ({ children }) => {
 
   const [isLoading, setIsLoading] = useState(true);
 
+  /**
+   * Refresca el estado real del niño desde la base de datos.
+   *
+   * POR QUÉ:
+   * El dashboard infantil debe seguir visible aunque el aula esté cerrada.
+   * Lo único que cambia es si el botón de jugar se habilita o no.
+   */
+  const refreshChildSession = useCallback(async () => {
+    const code = localStorage.getItem('lk_access_code');
+    if (!code) {
+      setChildData(null);
+      return null;
+    }
+
+    const res = await api.post('/children/login', { access_code: code });
+    const { child } = res.data.data;
+
+    setChildData(child);
+    localStorage.setItem('lk_child', JSON.stringify(child));
+
+    return child;
+  }, []);
+
   // 3. Efecto para validar el código en el backend de nuevo cuando la app arranca
   useEffect(() => {
     const refreshData = async () => {
-      const code = localStorage.getItem('lk_access_code');
-      if (!code) {
+      if (!localStorage.getItem('lk_access_code')) {
         setIsLoading(false);
         return;
       }
 
       try {
-        // Pedimos al backend validar el código de nuevo
-        const res = await api.post('/children/login', { access_code: code });
-        const { child } = res.data.data;
-        
-        setChildData(child);
-        localStorage.setItem('lk_child', JSON.stringify(child));
-      } catch (err) {
+        await refreshChildSession();
+      } catch {
         // Si el código ya no es válido, borramos sesiones fantasmas
         localStorage.removeItem('lk_access_code');
         localStorage.removeItem('lk_child');
@@ -53,21 +70,34 @@ export const KidsProvider = ({ children }) => {
       }
     };
     refreshData();
-  }, []);
+  }, [refreshChildSession]);
+
+  useEffect(() => {
+    if (!childData?.access_code) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      refreshChildSession().catch(() => {
+        // Si falla el polling, mantenemos el último estado válido
+        // para no sacar al niño del dashboard por un error transitorio.
+      });
+    }, 15000);
+
+    return () => window.clearInterval(intervalId);
+  }, [childData?.access_code, refreshChildSession]);
 
   // 4. Función para iniciar sesión (guardar código y datos)
-  const loginChild = (child) => {
+  const loginChild = useCallback((child) => {
     setChildData(child);
     localStorage.setItem('lk_access_code', child.access_code);
     localStorage.setItem('lk_child', JSON.stringify(child));
-  };
+  }, []);
 
   // 5. Función para cerrar sesión (salir de la vista de niños)
-  const logoutChild = () => {
+  const logoutChild = useCallback(() => {
     setChildData(null);
     localStorage.removeItem('lk_access_code');
     localStorage.removeItem('lk_child');
-  };
+  }, []);
 
   // Valores expuestos a los componentes
   const value = {
@@ -76,14 +106,10 @@ export const KidsProvider = ({ children }) => {
     isLoading,
     loginChild,
     logoutChild,
+    refreshChildSession,
   };
 
   return <KidsContext.Provider value={value}>{children}</KidsContext.Provider>;
 };
 
-// 6. Hook personalizado para facilitar su uso (Ej: const { child } = useKids(); )
-export const useKids = () => {
-  const context = useContext(KidsContext);
-  if (!context) throw new Error('useKids debe usarse dentro de un <KidsProvider>');
-  return context;
-};
+export { KidsContext };

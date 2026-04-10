@@ -7,7 +7,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import {
   RadialBarChart, RadialBar, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid,
@@ -18,6 +18,7 @@ import {
   TrendingUp, TrendingDown, Minus, BookOpen, Gamepad2,
 } from 'lucide-react';
 import api from '../api/axios';
+import { getApiErrorMessage } from '../utils/apiError';
 
 // Colores para las skills
 const SKILL_COLORS = ['#6366F1', '#10B981', '#F59E0B', '#EF4444', '#A78BFA', '#38BDF8', '#FB923C'];
@@ -51,7 +52,7 @@ export default function ChildStats() {
         const res = await api.get(`/stats/child/${id}`);
         setStats(res.data.data);
       } catch (err) {
-        setError(err.response?.data?.error || 'No se pudieron cargar las estadísticas');
+        setError(getApiErrorMessage(err, 'No se pudieron cargar las estadísticas'));
       } finally {
         setIsLoading(false);
       }
@@ -83,10 +84,7 @@ export default function ChildStats() {
     );
   }
 
-  const { child, general, skills, weekly_progress, achievements, today_minutes, recommendations } = stats;
-
-  // Datos para el donut de accuracy
-  const accuracyData = [{ name: 'Precisión', value: Number(general.accuracy_pct), fill: '#6366F1' }];
+  const { child, general, skills, weekly_progress, today_minutes, recommendations } = stats;
 
   // Formatear datos semanales
   const weeklyData = weekly_progress.map((w) => ({
@@ -140,7 +138,7 @@ export default function ChildStats() {
           { icon: Clock, color: 'var(--color-warning)', bg: 'var(--color-warning-bg)', label: 'Tiempo total', value: `${general.total_minutes_played}m`, sub: 'jugando' },
           { icon: Star, color: 'var(--color-warning)', bg: 'rgba(245,158,11,0.12)', label: 'Estrellas', value: general.total_stars, sub: 'logros ganados' },
         ].map((s, i) => (
-          <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="stat-card">
+          <Motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="stat-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
               <span className="stat-card__label">{s.label}</span>
               <div style={{ width: 30, height: 30, borderRadius: 'var(--radius-md)', background: s.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -149,7 +147,7 @@ export default function ChildStats() {
             </div>
             <div className="stat-card__value">{s.value}</div>
             <div className="stat-card__sub">{s.sub}</div>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
 
@@ -157,7 +155,7 @@ export default function ChildStats() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.25rem' }}>
 
         {/* Progreso semanal */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card">
+        <Motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card">
           <h3 style={{ fontWeight: 700, fontSize: 'var(--text-sm)', marginBottom: '1.25rem', color: 'var(--text-secondary)' }}>
             📈 Precisión semanal
           </h3>
@@ -179,10 +177,10 @@ export default function ChildStats() {
               </LineChart>
             </ResponsiveContainer>
           )}
-        </motion.div>
+        </Motion.div>
 
         {/* Skills */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="card">
+        <Motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="card">
           <h3 style={{ fontWeight: 700, fontSize: 'var(--text-sm)', marginBottom: '1.25rem', color: 'var(--text-secondary)' }}>
             🧠 Precisión por habilidad
           </h3>
@@ -208,11 +206,11 @@ export default function ChildStats() {
               </BarChart>
             </ResponsiveContainer>
           )}
-        </motion.div>
+        </Motion.div>
       </div>
 
       {/* Recomendaciones */}
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card">
+      <Motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
           <BookOpen size={16} color="var(--color-primary-light)" />
           <h3 style={{ fontWeight: 700, fontSize: 'var(--text-base)' }}>
@@ -221,7 +219,7 @@ export default function ChildStats() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
           {recommendations.map((rec, i) => (
-            <motion.div
+            <Motion.div
               key={i}
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
@@ -264,10 +262,10 @@ export default function ChildStats() {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 }

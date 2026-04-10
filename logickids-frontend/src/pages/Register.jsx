@@ -7,11 +7,12 @@
 
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Brain, Eye, EyeOff, ArrowRight, GraduationCap, Heart, Loader } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export default function Register() {
   const navigate = useNavigate();
@@ -79,7 +80,7 @@ export default function Register() {
       toast.success(`¡Bienvenido, ${user.full_name.split(' ')[0]}! 🎉`);
       navigate('/dashboard');
     } catch (err) {
-      const message = err.response?.data?.error || 'Error al crear la cuenta. Intenta de nuevo.';
+      const message = getApiErrorMessage(err, 'Error al crear la cuenta. Intenta de nuevo.');
       toast.error(message);
 
       // Si el error es de email duplicado, marcarlo en el campo
@@ -111,7 +112,7 @@ export default function Register() {
       }} />
 
       {/* Card del formulario */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
@@ -160,35 +161,38 @@ export default function Register() {
               {[
                 { value: 'tutor', icon: GraduationCap, label: 'Tutor / Docente', desc: 'Gestiono un salón' },
                 { value: 'parent', icon: Heart, label: 'Padre / Madre', desc: 'Acompaño a mi hijo/a' },
-              ].map(({ value, icon: Icon, label, desc }) => (
+              ].map((roleOption) => {
+                const RoleIcon = roleOption.icon;
+
+                return (
                 <button
-                  key={value}
+                  key={roleOption.value}
                   type="button"
                   onClick={() => {
-                    setForm((p) => ({ ...p, role: value }));
+                    setForm((p) => ({ ...p, role: roleOption.value }));
                     setErrors((p) => ({ ...p, institution: null }));
                   }}
                   style={{
                     padding: '0.875rem',
                     borderRadius: 'var(--radius-lg)',
-                    border: `1px solid ${form.role === value ? 'var(--color-primary)' : 'var(--color-border)'}`,
-                    background: form.role === value ? 'var(--color-primary-subtle)' : 'var(--color-surface-2)',
+                    border: `1px solid ${form.role === roleOption.value ? 'var(--color-primary)' : 'var(--color-border)'}`,
+                    background: form.role === roleOption.value ? 'var(--color-primary-subtle)' : 'var(--color-surface-2)',
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.15s',
                   }}
                 >
-                  <Icon
+                  <RoleIcon
                     size={18}
                     style={{ marginBottom: '0.35rem' }}
-                    color={form.role === value ? 'var(--color-primary-light)' : 'var(--text-muted)'}
+                    color={form.role === roleOption.value ? 'var(--color-primary-light)' : 'var(--text-muted)'}
                   />
-                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: form.role === value ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
-                    {label}
+                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: form.role === roleOption.value ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
+                    {roleOption.label}
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{desc}</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{roleOption.desc}</div>
                 </button>
-              ))}
+              )})}
             </div>
           </div>
 
@@ -312,7 +316,7 @@ export default function Register() {
         }}>
           Al registrarte aceptas los términos de uso de la plataforma educativa LogicKids.
         </p>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 }

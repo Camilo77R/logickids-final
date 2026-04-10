@@ -5,11 +5,12 @@
  */
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { User, Building, Mail, Save, Loader } from 'lucide-react';
 import api from '../api/axios';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import toast from 'react-hot-toast';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export default function Profile() {
   const { user, updateUser } = useAuth();
@@ -35,7 +36,7 @@ export default function Profile() {
       updateUser(res.data.data.user);
       toast.success('Perfil actualizado exitosamente');
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Error al actualizar perfil');
+      toast.error(getApiErrorMessage(err, 'Error al actualizar perfil'));
     } finally {
       setIsLoading(false);
     }
@@ -59,7 +60,7 @@ export default function Profile() {
         <p style={{ color: 'var(--text-secondary)' }}>Gestiona tu información personal</p>
       </div>
 
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card">
+      <Motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card">
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           
           <div className="input-group">
@@ -104,7 +105,7 @@ export default function Profile() {
             </button>
           </div>
         </form>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 }

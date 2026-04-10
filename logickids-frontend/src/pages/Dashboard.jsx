@@ -7,17 +7,16 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import {
   Users, BarChart3, Clock, Star, TrendingUp,
   ArrowRight, Plus, Gamepad2, Trophy, Brain,
   Lightbulb, AlertCircle, CheckCircle2, Hand, UsersRound
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import api from '../api/axios';
-
-// Colores de avatar por defecto para demo
-const AVATAR_COLORS = ['#6366F1', '#10B981', '#F59E0B', '#EF4444', '#A78BFA', '#38BDF8'];
+import toast from 'react-hot-toast';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -35,8 +34,8 @@ export default function Dashboard() {
         ]);
         setChildren(childrenRes.data.data.children || []);
         setAlerts(alertsRes.data.data || []);
-      } catch {
-        // silencioso
+      } catch (err) {
+        toast.error(getApiErrorMessage(err, 'No se pudieron cargar todos los datos del dashboard.'));
       } finally {
         setIsLoading(false);
       }
@@ -98,7 +97,7 @@ export default function Dashboard() {
   return (
     <div className="fade-in">
       {/* ── Saludo ─────────────────────────────────────────── */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
@@ -118,12 +117,12 @@ export default function Dashboard() {
         <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>
           {new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
         </p>
-      </motion.div>
+      </Motion.div>
 
       {/* ── Quick Stats ─────────────────────────────────────── */}
       <div className="grid-stats" style={{ marginBottom: '2rem' }}>
         {QUICK_STATS.map((stat, i) => (
-          <motion.div
+          <Motion.div
             key={i}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -159,7 +158,7 @@ export default function Dashboard() {
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
               {stat.sub}
             </div>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
 
@@ -188,7 +187,7 @@ export default function Dashboard() {
             const isLow = insight.severity === 'low';
             
             return (
-               <motion.div
+               <Motion.div
                 key={insight.id}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -223,7 +222,7 @@ export default function Dashboard() {
                 <Link to={insight.target_type === 'child' ? `/grupo/${insight.target_id}` : '/estadisticas'} className="btn btn-ghost btn-sm" style={{ padding: '0.5rem' }}>
                   <ArrowRight size={18} />
                 </Link>
-              </motion.div>
+               </Motion.div>
             );
           })}
         </div>
@@ -233,7 +232,7 @@ export default function Dashboard() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '1.5rem', alignItems: 'start' }}>
 
         {/* Mi grupo */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.2 }}
@@ -332,12 +331,12 @@ export default function Dashboard() {
               ))
             )}
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Panel derecho: accesos rápidos */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {/* Acciones rápidas */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.25 }}
@@ -351,10 +350,13 @@ export default function Dashboard() {
                 { icon: Plus, label: 'Agregar nuevo niño', to: '/grupo', color: 'var(--color-primary)' },
                 { icon: BarChart3, label: 'Ver estadísticas del grupo', to: '/estadisticas', color: 'var(--color-success)' },
                 { icon: Trophy, label: 'Logros del grupo', to: '/estadisticas', color: 'var(--color-warning)' },
-              ].map(({ icon: Icon, label, to, color }) => (
+              ].map((action) => {
+                const ActionIcon = action.icon;
+
+                return (
                 <Link
-                  key={label}
-                  to={to}
+                  key={action.label}
+                  to={action.to}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -372,15 +374,15 @@ export default function Dashboard() {
                   onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
                 >
-                  <Icon size={15} color={color} />
-                  {label}
+                  <ActionIcon size={15} color={action.color} />
+                  {action.label}
                 </Link>
-              ))}
+              )})}
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* Mini-info del proyecto */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.35 }}
@@ -406,7 +408,7 @@ export default function Dashboard() {
                 Sistema activo
               </span>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
     </div>

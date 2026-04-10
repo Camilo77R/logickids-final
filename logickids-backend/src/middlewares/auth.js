@@ -26,7 +26,7 @@ export const requireAuth = (req, res, next) => {
   if (!authHeader?.startsWith('Bearer ')) {
     return res.status(401).json({
       success: false,
-      error: 'Token de acceso requerido',
+      message: 'Token de acceso requerido',
     });
   }
 
@@ -47,7 +47,7 @@ export const requireAuth = (req, res, next) => {
   } catch (err) {
     return res.status(401).json({
       success: false,
-      error: err.name === 'TokenExpiredError' ? 'Sesión expirada' : 'Token inválido',
+      message: err.name === 'TokenExpiredError' ? 'Sesión expirada' : 'Token inválido',
     });
   }
 };
@@ -63,7 +63,7 @@ export const requireRole = (...roles) =>
     if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
-        error: 'No tienes permisos para esta acción',
+        message: 'No tienes permisos para esta acción',
       });
     }
     next();

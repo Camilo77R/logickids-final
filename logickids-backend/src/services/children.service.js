@@ -137,7 +137,7 @@ export const createChild = async (userId, childData) => {
       daily_limit_minutes: childData.daily_limit_minutes || 30,
       // access_code: generado por trigger automáticamente
     })
-    .select('id, name, age, avatar_color, access_code, daily_limit_minutes, created_at')
+    .select('id, name, age, avatar_color, access_code, daily_limit_minutes, is_session_active, session_started_at, stars_total, created_at')
     .single();
 
   if (error) throw error;
@@ -161,7 +161,7 @@ export const updateChild = async (childId, userId, updates) => {
     .from('children')
     .update(updates)
     .eq('id', childId)
-    .select('id, name, age, avatar_color, access_code, daily_limit_minutes, updated_at')
+    .select('id, name, age, avatar_color, access_code, daily_limit_minutes, is_session_active, session_started_at, stars_total, updated_at')
     .single();
 
   if (error) throw error;
@@ -225,6 +225,7 @@ export const findChildByCode = async (accessCode) => {
       avatar_color,
       access_code,
       daily_limit_minutes,
+      stars_total,
       is_session_active,
       session_started_at,
       is_active,
@@ -250,18 +251,62 @@ export const findChildByCode = async (accessCode) => {
     throw err;
   }
 
-  if (!data.is_session_active) {
-    const err = new Error('Tu tutor aún no ha iniciado sesión contigo. ¡Dile que abra el aula! 🍎');
-    err.status = 403;
-    throw err;
-  }
+  return data;
+};
 
+/**
+ * Permite que el niño actualice su color de avatar desde la app infantil.
+ *
+ * POR QUÉ:
+ * El color es una personalización segura y acotada que no requiere JWT.
+ * El access_code funciona como credencial del niño para esta acción puntual.
+ *
+ * @param {string} accessCode
+ * @param {string} avatarColor
+ * @returns {object} Perfil del niño actualizado
+ */
+export const updateChildAvatarByCode = async (accessCode, avatarColor) => {
+  const child = await findChildByCode(accessCode);
+
+  const { data, error } = await supabase
+    .from('children')
+    .update({ avatar_color: avatarColor })
+    .eq('id', child.id)
+    .select(`
+      id,
+      name,
+      age,
+      avatar_color,
+      access_code,
+      daily_limit_minutes,
+      stars_total,
+      is_session_active,
+      session_started_at,
+      is_active,
+      groups (
+        id,
+        name,
+        users (
+          id,
+          full_name,
+          role
+        )
+      )
+    `)
+    .single();
+
+  if (error) throw error;
   return data;
 };
 
 /**
  * Abre o cierra la sesión de un niño (supervisión del tutor).
  * Parte central del nuevo foco del proyecto: Control del Tutor.
+ *
+ * POR QUÉ no seteamos `session_started_at` aquí:
+ * La DB oficial ya tiene un trigger que decide cuándo inicia y termina
+ * esa marca de tiempo. El backend solo expresa la intención:
+ * abrir o cerrar el aula.
  *
  * @param {string} childId
  * @param {string} userId - Para verificar ownership
@@ -273,14 +318,47 @@ export const toggleChildSession = async (childId, userId, active) => {
 
   const { data, error } = await supabase
     .from('children')
-    .update({ 
-      is_session_active: active,
-      session_started_at: active ? new Date().toISOString() : null
-    })
+    .update({ is_session_active: active })
     .eq('id', childId)
     .select('id, name, is_session_active, session_started_at, updated_at')
     .single();
 
   if (error) throw error;
   return data;
+};
+
+/**
+ * Abre o cierra la sesión de todos los niños del usuario autenticado.
+ *
+ * POR QUÉ:
+ * Evita que el frontend dispare una request por niño, lo cual es más frágil
+ * y puede desalinear la interfaz con la base de datos si una parte falla.
+ *
+ * La hora de apertura/cierre también la resuelve la DB por trigger.
+ * Este servicio no la duplica.
+ *
+ * @param {string} userId
+ * @param {boolean} active
+ * @returns {{ updatedCount: number, children: Array }}
+ */
+export const toggleAllChildrenSessions = async (userId, active) => {
+  const ownedChildren = await getChildrenByUser(userId);
+  const childIds = ownedChildren.map((child) => child.id);
+
+  if (childIds.length === 0) {
+    return { updatedCount: 0, children: [] };
+  }
+
+  const { data, error } = await supabase
+    .from('children')
+    .update({ is_session_active: active })
+    .in('id', childIds)
+    .select('id, name, is_session_active, session_started_at, updated_at');
+
+  if (error) throw error;
+
+  return {
+    updatedCount: data?.length || 0,
+    children: data || [],
+  };
 };

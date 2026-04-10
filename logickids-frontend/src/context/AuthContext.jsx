@@ -14,7 +14,7 @@
  *   const { user, login, logout } = useAuth();
  */
 
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useState, useEffect, useCallback } from 'react';
 import api from '../api/axios';
 
 // Creamos el contexto con valor por defecto null
@@ -115,14 +115,4 @@ export const AuthProvider = ({ children }) => {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
-/**
- * Hook para consumir el AuthContext.
- * Lanza error si se usa fuera de AuthProvider.
- */
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth debe usarse dentro de <AuthProvider>');
-  }
-  return context;
-};
+export { AuthContext };

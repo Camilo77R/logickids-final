@@ -4,11 +4,12 @@
 
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Brain, Eye, EyeOff, ArrowRight } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export default function Login() {
       toast.success(`¡Bienvenido de vuelta, ${user.full_name.split(' ')[0]}!`);
       navigate('/dashboard');
     } catch (err) {
-      const msg = err.response?.data?.error || 'Error al iniciar sesión';
+      const msg = getApiErrorMessage(err, 'Error al iniciar sesión');
       toast.error(msg);
       setErrors({ password: msg });
     } finally {
@@ -70,7 +71,7 @@ export default function Login() {
         pointerEvents: 'none',
       }} />
 
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
@@ -162,7 +163,7 @@ export default function Login() {
             </div>
           </form>
         </div>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 }

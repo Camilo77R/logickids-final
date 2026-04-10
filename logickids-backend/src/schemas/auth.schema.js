@@ -11,7 +11,9 @@
 
 import { z } from 'zod';
 
-// ── Registro de tutor o padre ─────────────────────────────────
+// ── Registro público: tutor o padre ───────────────────────────
+// La DB oficial también soporta `admin`, pero ese rol es institucional.
+// No se crea desde el registro público.
 export const registerSchema = z.object({
   full_name: z
     .string()

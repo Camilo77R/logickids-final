@@ -7,15 +7,16 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import {
   Plus, Copy, Eye, EyeOff, BarChart3, Pencil,
   Trash2, X, Check, AlertTriangle, Search,
   PlayCircle, StopCircle, RefreshCw, UsersRound
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
+import { getApiErrorMessage } from '../utils/apiError';
 
 // Colores de avatar disponibles
 const AVATAR_COLORS = [
@@ -58,7 +59,7 @@ function ChildModal({ open, onClose, onSave, initial = null }) {
       await onSave({ ...form, name: form.name.trim() });
       onClose();
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Error al guardar');
+      toast.error(getApiErrorMessage(err, 'Error al guardar'));
     } finally {
       setIsLoading(false);
     }
@@ -70,7 +71,7 @@ function ChildModal({ open, onClose, onSave, initial = null }) {
 
   return (
     <div className="overlay" onClick={onClose}>
-      <motion.div
+      <Motion.div
         className="modal"
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -211,7 +212,7 @@ function ChildModal({ open, onClose, onSave, initial = null }) {
             </div>
           </div>
         </form>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 }
@@ -261,7 +262,7 @@ function ChildCard({ child, onEdit, onDelete, onToggleSession }) {
   const isActive = child.is_session_active;
 
   return (
-    <motion.div
+    <Motion.div
       layout
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -282,7 +283,7 @@ function ChildCard({ child, onEdit, onDelete, onToggleSession }) {
         height: 14 
       }}>
         {isActive && (
-          <motion.span 
+          <Motion.span 
             initial={{ opacity: 0, x: 5 }}
             animate={{ opacity: 1, x: 0 }}
             style={{ 
@@ -297,7 +298,7 @@ function ChildCard({ child, onEdit, onDelete, onToggleSession }) {
           >
             <span className="pulse-dot" style={{ background: 'var(--color-success)' }} />
             Sesión Abierta
-          </motion.span>
+          </Motion.span>
         )}
       </div>
 
@@ -415,7 +416,7 @@ function ChildCard({ child, onEdit, onDelete, onToggleSession }) {
         <BarChart3 size={13} />
         Ver estadísticas
       </Link>
-    </motion.div>
+    </Motion.div>
   );
 }
 
@@ -489,20 +490,24 @@ export default function MyGroup() {
       // Mostrar icono seguro en vez de emojis crudos en el toast
       toast.success(res.data.message);
     } catch (err) {
-      toast.error('No se pudo cambiar el estado de la sesión');
+      toast.error(getApiErrorMessage(err, 'No se pudo cambiar el estado de la sesión'));
     }
   };
 
   // Toggle GLOBAL para todos los estudiantes
   const handleToggleAll = async (active) => {
-    // Para simplificar el backend, disparamos todas las llamadas en paralelo.
     try {
-      await Promise.all(children.map(c => api.post(`/children/${c.id}/session`, { active })));
-      // Actualizamos UI
-      setChildren(prev => prev.map(c => ({ ...c, is_session_active: active })));
-      toast.success(`Aulas ${active ? 'abiertas' : 'cerradas'} para todo el grupo`);
+      const res = await api.post('/children/session/bulk', { active });
+      const updatedChildren = res.data.data.children || [];
+
+      setChildren((prev) => prev.map((child) => {
+        const updatedChild = updatedChildren.find((candidate) => candidate.id === child.id);
+        return updatedChild ? { ...child, ...updatedChild } : child;
+      }));
+
+      toast.success(res.data.message);
     } catch (err) {
-      toast.error('Ocurrió un error al intentar cambiar el estado global');
+      toast.error(getApiErrorMessage(err, 'Ocurrió un error al intentar cambiar el estado global'));
     }
   };
 
@@ -576,7 +581,7 @@ export default function MyGroup() {
           No se encontró ningún estudiante con ese nombre.
         </div>
       ) : filtered.length === 0 ? (
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           style={{
@@ -596,7 +601,7 @@ export default function MyGroup() {
           <button onClick={() => setModalOpen(true)} className="btn btn-primary">
             <Plus size={16} /> Agregar primer estudiante
           </button>
-        </motion.div>
+        </Motion.div>
       ) : (
         <AnimatePresence mode="popLayout">
           <div className="grid-cards">
@@ -629,7 +634,7 @@ export default function MyGroup() {
       <AnimatePresence>
         {deleteTarget && (
           <div className="overlay" onClick={() => setDeleteTarget(null)}>
-            <motion.div
+            <Motion.div
               className="modal"
               style={{ maxWidth: 380, padding: '2rem', textAlign: 'center' }}
               initial={{ scale: 0.95, opacity: 0 }}
@@ -652,7 +657,7 @@ export default function MyGroup() {
                   <Trash2 size={15} /> Eliminar
                 </button>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         )}
       </AnimatePresence>

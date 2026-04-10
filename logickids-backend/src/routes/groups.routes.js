@@ -44,7 +44,7 @@ router.get('/:id', async (req, res, next) => {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) return res.status(404).json({ success: false, error: 'Grupo no encontrado' });
+    if (!data) return res.status(404).json({ success: false, message: 'Grupo no encontrado' });
 
     // Solo niños activos
     data.children = (data.children || []).filter((c) => c.is_active);

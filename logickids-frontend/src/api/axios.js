@@ -42,7 +42,10 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const hasTutorSession = Boolean(localStorage.getItem('lk_token'));
+    const isKidsRoute = window.location.pathname.startsWith('/jugar');
+
+    if (error.response?.status === 401 && hasTutorSession && !isKidsRoute) {
       // Limpiar sesión local
       localStorage.removeItem('lk_token');
       localStorage.removeItem('lk_user');

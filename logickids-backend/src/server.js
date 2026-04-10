@@ -48,9 +48,12 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/api/health', (_req, res) => {
   res.json({
     success: true,
-    status: 'ok',
-    version: '0.1.0',
-    timestamp: new Date().toISOString(),
+    message: 'Servicio disponible',
+    data: {
+      status: 'ok',
+      version: '0.1.0',
+      timestamp: new Date().toISOString(),
+    },
   });
 });
 
@@ -63,7 +66,7 @@ app.use('/api/notifications', notificationsRoutes);
 
 // ── 404 para rutas no encontradas ────────────────────────────
 app.use((_req, res) => {
-  res.status(404).json({ success: false, error: 'Ruta no encontrada' });
+  res.status(404).json({ success: false, message: 'Ruta no encontrada' });
 });
 
 // ── Manejador global de errores (siempre al final) ────────────
